@@ -23,15 +23,16 @@
 | Google | Gemini Decision 1 (Decisions API: yes/no, choice, score) | [§ Google Gemini Decision 1](#google--gemini-decision-1-decisions-api) | Filled 2026-11-16 |
 | Google | Gemini 3.5 Flash (now routes to 3.6), 3.1 Flash-Lite, 3.1 Pro (preview) | [§ Google Gemini 3.x](#google--gemini-35-flash--31-flash-lite--31-pro-preview) | Refreshed 2026-11-23 |
 | Google | Gemini 2.5 Pro, Flash, Flash-Lite (deprecated / legacy) | [§ Google Gemini 2.5](#google--gemini-25-pro--flash--flash-lite) | Refreshed 2026-11-23 |
-| Google | Gemma 4 12B / 26B (local via Ollama) | [§ Google Gemma 4](#google--gemma-4-12b--26b-local-via-ollama) | Filled 2026-06-07 |
+| Google | Gemma 4 12B / 26B (local via Ollama) | [§ Google Gemma 4](#google--gemma-4-12b--26b-local-via-ollama) | Refreshed 2026-11-30 |
 | DeepSeek | V4.1 Flash (`deepseek-flash`), V4 Pro | [§ DeepSeek](#deepseek--v41-flash--v4-pro) | Filled 2026-11-10 |
 | Moonshot | Kimi K3.1 Pro, K3 (K2 series retiring) | [§ Kimi](#moonshot--kimi-k31-pro--k3) | Filled 2026-11-10 |
 | xAI | Grok 4.7, 4.6, 4.5, 4.3 (Build 0.1 ended 19 November 2026) | [§ xAI Grok](#xai--grok-47--46--45--43--build-01) | Filled 2026-11-10; status note 2026-11-23 |
-| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol (API) | [§ OpenAI GPT-6.2](#openai--gpt-62-astra--gpt-62-sol) | Filled 2026-11-23 |
+| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol (API and Codex) | [§ OpenAI GPT-6.2](#openai--gpt-62-astra--gpt-62-sol) | Filled 2026-11-23; Codex added 2026-11-30 |
 | OpenAI | GPT-6 Astra, 6.1 Sol, 6.1 Terra, 6 Luna (API and Codex) | [§ OpenAI](#openai--gpt-6-astra--61-sol--61-terra--6-luna-api-and-codex) | Filled 2026-11-10 |
 | Mistral | Large 4, Small 4, Ministral 3, Codestral | [§ Mistral](#mistral--large-4--small-4--ministral-3--codestral) | Filled 2026-11-10 |
-| Alibaba | Qwen4-Max | [§ Qwen4-Max](#alibaba--qwen4-max) | Filled 2026-11-23 |
-| Alibaba | Qwen3.8-Max, Qwen3.7-Plus, Qwen3.8-Flash (note on Qwen4-Max-Preview) | [§ Qwen](#alibaba--qwen38-max--qwen37-plus--qwen38-flash) | Filled 2026-11-10; preview note 2026-11-16 |
+| Alibaba | Qwen4-Max | [§ Qwen4-Max](#alibaba--qwen4-max) | Filled 2026-11-23; status notes 2026-11-30 |
+| Alibaba | Qwen3.8-Max, Qwen3.7-Plus, Qwen3.8-Flash (note on Qwen4-Max-Preview) | [§ Qwen](#alibaba--qwen38-max--qwen37-plus--qwen38-flash) | Filled 2026-11-10; preview note 2026-11-30 |
+| Alibaba | Decision Model (yes/no, choice, score) | [§ Decision Model](#alibaba--decision-model-decision-model) | Filled 2026-11-30 |
 | Zhipu AI | GLM-5.3, GLM-5.3-Flash, GLM-4.7 | [§ GLM](#zhipu-ai--glm-53--glm-53-flash--glm-47) | Filled 2026-11-10 |
 | MiniMax | MiniMax-M3.1-Flash, M3 | [§ MiniMax](#minimax--m31-flash--m3) | Filled 2026-11-10 |
 ---
@@ -40,7 +41,7 @@
 
 **Provider docs URL:** https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices + https://platform.claude.com/docs/en/build-with-claude/structured-outputs + https://platform.claude.com/docs/en/build-with-claude/effort
 **Date captured:** 2026-11-10
-**Applies to model IDs:** `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`. Legacy notes cover `claude-opus-4-6`, `claude-sonnet-4-6` and `claude-haiku-4-5-20251001`.
+**Applies to model IDs:** `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`. Legacy notes cover `claude-opus-4-6`, `claude-sonnet-4-6` and `claude-haiku-4-5-20251001`. Do not start anything on `claude-sonnet-4-5` (retirement date 30 November 2026) or `claude-opus-4-5` (deprecated 23 November 2026, retires 22 January 2027).
 
 Each current model also has its own prompting page, which lists where it differs from the general guide: [Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2). Read the one for your model first.
 
@@ -857,59 +858,44 @@ Pydantic turns `ge`/`le` into `minimum`/`maximum`. Google does not list those am
 
 ## Google — Gemma 4 12B / 26B (local via Ollama)
 
-**Provider docs URL:** https://ai.google.dev/gemma/docs/core/prompt-structure + https://ollama.com/blog/structured-outputs
-**Date captured:** 2026-06-07
-**Applies to model IDs:** `gemma4:12b`, `gemma4:26b` (Ollama, `ollama_local` adapter — free, on-device on the RTX 4090)
+**Provider docs URL:** https://gemma.ai/get-started/prompt-formatting/ + https://gemma.ai/get-started/best-practices/ + https://docs.ollama.com/capabilities/structured-outputs + https://docs.ollama.com/capabilities/thinking
+**Date captured:** 2026-11-30
+**Applies to model IDs:** `gemma4:12b`, `gemma4:26b` (Ollama, `ollama_local` adapter: free, on-device on the RTX 4090)
 
-> **Gemma ≠ Gemini.** Gemma is the open-weights family we run locally; its prompt conventions differ from the Gemini API sections above. Two big differences: (1) **no system role** — Gemma has only `user` and `model` turns; (2) JSON is enforced by **Ollama's `format` parameter** (a JSON Schema object), not Gemini's `response_schema`.
+> **Corrected 30 November 2026.** The 7 June 2026 capture said Gemma has no system role and no thinking mode. Both are wrong for Gemma 4; they describe Gemma 1 to 3. Google's page says "Gemma 4 introduced a new set of control tokens. Gemma 1 through 3 use an older `<start_of_turn>` format." The old docs link now redirects to the Gemma 1 to 3 part of that page. Lines marked "local check" were tested on this PC on 30 November 2026 (Ollama 0.40.19, one small prompt on `gemma4:12b`).
+
+> **Gemma is not Gemini.** Gemma is the open-weights family we run locally. JSON is enforced by **Ollama's `format` parameter** (a JSON Schema object), not Gemini's `response_schema`.
 
 ### 1. Prompt structure recommendations
 
-Gemma's chat template uses exactly two roles — `user` and `model` — wrapped in `<start_of_turn>` / `<end_of_turn>` control tokens. **Ollama applies this template for you** from the model's Modelfile, so you send normal role messages and never hand-write the turn tokens.
-
-1. **No system role.** Gemma folds system-level instructions into the *first user turn*. With Ollama you may still pass a `system` field (or a `{"role":"system"}` message) — Ollama's Gemma template prepends it to the first user turn automatically. Put role + invariant rules there.
-2. **Order:** persona/rules → context block → few-shot examples → the actual instruction/question **last**. Like Gemini, Gemma weights late tokens most for generation.
-3. **Multimodal** (text + image + audio, 256K context): pass images as base64 in a message's `images` array (`/api/chat`). The vision encoder is bundled in the `gemma4:*` tags.
+1. **Use a real system message.** Gemma 4 has `system`, `user` and `model` turns, and Ollama's model page says it natively supports the `system` role. Put the role and fixed rules there. Ollama applies the chat template, so never write control tokens (`<|turn>`, `<turn|>`) by hand.
+2. **Thinking** is a conversation-level switch: the `<|think|>` token at the start of the system prompt. In Ollama, use the `think` request field instead (section 5).
+3. **Multi-turn:** send back only the final answers: "You must remove (strip) the model's generated thoughts from the previous turn". Exception: within one turn that involves tool calls, keep the thoughts between the calls.
+4. **Multimodal:** put images **before** the text and audio **after** it. Audio is limited to 30 seconds and video to 60 seconds at one frame per second. Image token budgets are 70, 140, 280, 560 or 1120: lower for classification, captioning and video, higher for OCR, document parsing and small text. Ollama's model page says images and audio both go before the text, so the pages disagree about audio. The installed `gemma4:12b` reports vision and audio; `gemma4:26b` reports vision but not audio (local check).
+5. Google's pages read this pass give no advice on the order of context, examples and instruction. The earlier order (rules, context, examples, question last) is from the 7 June 2026 capture.
 
 ### 2. JSON output mechanism
 
-**Use Ollama's `format` parameter with a full JSON Schema object** — constrained decoding, so the model literally cannot emit non-conforming tokens. Do NOT ask for JSON in prose.
+**Use Ollama's `format` parameter with a full JSON Schema object.** Passing `"json"` only asks for generic JSON; a schema enforces fields, types and required properties. Ollama also recommends including the schema in the prompt to ground the answer, and validating the reply with Pydantic or Zod. Ollama's OpenAI-compatible endpoint takes structured outputs through `response_format`. Ollama's cloud does not currently support them; local does.
 
-```python
-import ollama
-from pydantic import BaseModel, Field
-from typing import Literal
-
-class ClassifiedClause(BaseModel):
-    clause_type: Literal["indemnification", "termination", "confidentiality", "other"]
-    risk_score: int = Field(ge=1, le=5)
-    rationale: str
-
-resp = ollama.chat(
-    model="gemma4:12b",
-    messages=[{"role": "user", "content": "..."}],
-    format=ClassifiedClause.model_json_schema(),   # <-- the JSON enforcement mechanism
-    options={"temperature": 0},
-)
-parsed = ClassifiedClause.model_validate_json(resp["message"]["content"])
-```
-
-Raw HTTP equivalent: POST `/api/chat` (or `/api/generate`) with `"format": { ...json schema... }` and `"stream": false`. The bare string `"format": "json"` also works but only guarantees *valid* JSON, not *your shape* — always pass the schema object when you have one.
+Raw HTTP: POST `/api/chat` with `"format": { ...json schema... }`, `"stream": false` and `"think": false`.
 
 ### 3. Delimiter preferences
 
-Markdown headers or XML tags both work. Gemma was trained heavily on markdown, so **markdown (`## Context`, `## Task`) is the safe default**; reserve XML tags for fencing verbatim input you don't want interpreted (e.g. `<document>…</document>`).
+Not covered by the Gemma 4 pages read this pass. Markdown headings for sections and XML tags around pasted text (7 June 2026 capture) remain a reasonable default.
 
 ### 4. Classification task framing
 
-Frame as **multiple-choice** with an explicit enum, same as Gemini. Put the allowed values in the `format` schema (`Literal[...]` → JSON enum) and keep the prompt high-level — the schema enum is hard-enforced, so the model cannot return an out-of-set label. For graded scores, give per-level anchor descriptions in the prompt text.
+Put the allowed labels in the schema as an `enum` (Pydantic `Literal`). For graded scores, describe each level in the prompt. Turn thinking off for simple labels.
 
 ### 5. Temperature default & quirks
 
-- **Gemma's partner-recommended sampling is `temperature=1.0, top_p=0.95, top_k=64`** — the default for general / creative / coding use (Gemma 4 notably performs well at high temperature *even for coding*).
-- **For deterministic extraction / classification, override to `temperature=0`** (greedy). Use this whenever you pass a `format` schema.
-- Set via Ollama's `options` object: `options={"temperature": 0, "top_p": 0.95, "top_k": 64}`.
-- **No dedicated "thinking mode"** (unlike Gemini Flash or DeepSeek R1) — Gemma 4 reasons inline. There is no separate thinking-budget knob.
+- **Google's sampling settings:** `temperature=1.0`, `top_p=0.95`, `top_k=64`, "across all use cases". The installed Ollama models already default to these (local check).
+- **For structured output**, Ollama's page says to lower the temperature, such as to `0`, for more deterministic output. The two pages pull in different directions: use 0 for extraction and classification with a schema, and the defaults for everything else.
+- **Thinking is on by default in Ollama when `think` is omitted.** `/api/show` reports values `false` and `true` with default `true` for both models (local check). Set `"think": false` for simple or high-volume calls: one small classification used 25 output tokens with `think: false` and 163 with `think: true`. There are no named levels.
+- Reasoning arrives in `message.thinking` (or `thinking` on `/api/generate`), separate from the answer. With a `format` schema the answer was valid JSON with thinking on, off and unset (local check).
+- **Larger models may still think:** "Larger models (e.g., gemma-4-26B-A4B-it, gemma-4-31B-it) may occasionally generate a thought channel even when thinking mode is explicitly turned off."
+- To shorten thinking without turning it off, ask for low-depth thinking in the system message. Google measured about 20% fewer thinking tokens and calls it a proof of concept.
 
 ### 6. Worked example
 
@@ -928,35 +914,35 @@ class ClassifiedClause(BaseModel):
     risk_score: int = Field(ge=1, le=5, description="1=boilerplate, 5=escalate")
     rationale: str
 
-# Gemma has NO system role — fold role + rules into the first user turn.
-# (Ollama also accepts a `system=` arg and prepends it to the first user turn for you.)
-user_prompt = """You are a contract clause classifier. You categorise clauses by type
-and assess risk on a 1-5 scale, returning a single best-fit clause_type and a
-rationale under 30 words.
+SYSTEM = """You are a contract clause classifier. Choose one best-fit clause_type,
+a risk_score from 1 to 5, and a rationale under 30 words.
 
-## Risk scale anchors
+Risk scale:
 1 = boilerplate, no negotiation needed
 2 = mildly unusual but acceptable
 3 = noteworthy, flag in summary
 4 = material exposure, recommend redline
 5 = catastrophic, escalate to partner
 
-## Examples
+Examples:
 - "Either party may terminate with 30 days notice." -> termination, score 2 (mutual, standard).
-- "Supplier indemnifies Customer for ALL losses incl. consequential damages, no cap." -> indemnification, score 5 (uncapped).
+- "Supplier indemnifies Customer for ALL losses incl. consequential damages, no cap." -> indemnification, score 5 (uncapped)."""
 
-## Clause to classify
-<document>
+USER = """<document>
 Customer indemnifies Supplier against any third-party IP claims arising from
 Customer's modifications to the Software.
 </document>
 
-Classify the clause inside <document> and return the structured result."""
+Classify the clause inside <document>."""
 
 resp = ollama.chat(
     model="gemma4:12b",
-    messages=[{"role": "user", "content": user_prompt}],
-    format=ClassifiedClause.model_json_schema(),
+    messages=[
+        {"role": "system", "content": SYSTEM},      # Gemma 4 has a real system role
+        {"role": "user", "content": USER},
+    ],
+    think=False,                                     # Ollama's default is True
+    format=ClassifiedClause.model_json_schema(),     # the JSON enforcement mechanism
     options={"temperature": 0},
 )
 result = ClassifiedClause.model_validate_json(resp["message"]["content"])
@@ -964,11 +950,13 @@ result = ClassifiedClause.model_validate_json(resp["message"]["content"])
 
 ### 7. Known anti-patterns
 
-- **Don't** send a `{"role":"system"}` turn expecting a Gemini/Claude-style separate system channel — Gemma has none; it gets merged into the first user turn. Write the prompt knowing that.
-- **Don't** hand-write `<start_of_turn>` / `<end_of_turn>` tokens when calling via Ollama — the Modelfile template adds them; doubling them corrupts the prompt.
-- **Don't** rely on prose "respond in JSON" — pass the schema to `format`. Prose-only JSON from Gemma sometimes arrives wrapped in ```json fences.
-- **Don't** run extraction at the default `temperature=1.0` — drop to `0` for structured / classification work; keep `1.0` only for creative / coding generation.
-- **Don't** assume `gemma4:12b` and `gemma4:26b` need different prompts — same family, same template; the 26B is just stronger. Prompt identically; pick the size by task difficulty / VRAM headroom.
+- **Don't** fold the system prompt into the first user turn; that is the Gemma 1 to 3 workaround.
+- **Don't** leave `think` unset on simple or high-volume calls; thinking is on by default and costs time and tokens.
+- **Don't** hand-write turn tokens when calling through Ollama, or use the old `<start_of_turn>` tokens with Gemma 4.
+- **Don't** send earlier thinking back in normal multi-turn chats.
+- **Don't** put images after the text.
+- **Don't** rely on prose such as "respond in JSON"; pass a schema to `format` and validate the reply.
+- **Don't** assume `gemma4:26b` accepts audio on this PC, or that `think: false` always stops it thinking.
 
 ---
 
@@ -1163,9 +1151,9 @@ result = json.loads(response.choices[0].message.content)   # never reasoning_con
 
 ## xAI — Grok 4.7 / 4.6 / 4.5 / 4.3 / Build 0.1
 
-**Provider docs URL:** https://docs.x.ai/developers/model-capabilities/text/best-practices + https://docs.x.ai/docs/guides/structured-outputs + https://docs.x.ai/developers/model-capabilities/text/reasoning
+**Provider docs URL:** https://docs.x.ai/developers/model-capabilities/text/best-practices + https://docs.x.ai/developers/model-capabilities/text/structured-outputs + https://docs.x.ai/developers/model-capabilities/text/reasoning
 **Date captured:** 2026-11-10
-**Applies to model IDs:** `grok-4.7`, `grok-4.6`, `grok-4.5`, `grok-4.3`. `grok-build-0.1` reached end of life on 19 November 2026 and "is no longer served on the API" (xAI release notes, read 23 November 2026); no replacement is named, so do not use it. Grok-Code-Fast-1 used to redirect to it, so its current behaviour is unconfirmed.
+**Applies to model IDs:** `grok-4.7`, `grok-4.6`, `grok-4.5`, `grok-4.3`. `grok-build-0.1` reached end of life on 19 November 2026 and "is no longer served on the API" (xAI release notes), and xAI's models page no longer lists it and says to use Grok 4.7 for code (30 November 2026). Grok-Code-Fast-1 used to redirect to it, so its current behaviour is unconfirmed.
 
 **URL change:** the old `https://docs.x.ai/docs/guides/prompt-engineering` page returns 404 (checked 10 November 2026). xAI's guidance now lives on the best-practices and reasoning pages above. Grok-4, Grok-4.1 Fast, Grok-3 and Grok-Code-Fast-1 were retired on 15 May 2026; their slugs redirect to Grok 4.3 or Build 0.1 and are billed at those prices. xAI publishes no prompt guide for Build 0.1.
 
@@ -1269,11 +1257,11 @@ response = client.chat.completions.create(
 
 ## OpenAI — GPT-6.2 Astra / GPT-6.2 Sol
 
-**Provider docs URL:** [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) · [Models](https://developers.openai.com/api/docs/models)
+**Provider docs URL:** [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) · [Models](https://developers.openai.com/api/docs/models) · [Prompting GPT-6.2 in Codex](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
 **Date captured:** 2026-11-23
-**Applies to model IDs:** `gpt-6.2-astra`, `gpt-6.2-sol` (API; released 17 November 2026)
+**Applies to model IDs:** `gpt-6.2-astra`, `gpt-6.2-sol` (API and Codex; released 17 November 2026)
 
-OpenAI now says: "If you're not sure where to start, use GPT-6.2 Astra, our flagship model for complex reasoning and coding." Sol is "our go-to model for everyday work, from coding to powering agents at scale". Both have a 1.05M context, 128K max output, text and image input, and reasoning efforts `low`, `medium`, `high`, `xhigh`, `max`. Prices: Astra $8/$40, Sol $2/$10 (see MODEL-RESEARCH.md). Not used by any Paperclip agent yet. The [§ OpenAI GPT-6](#openai--gpt-6-astra--61-sol--61-terra--6-luna-api-and-codex) section still covers 6.1 Terra, 6 Luna and Codex; this section lists what OpenAI's GPT-6.2 guide says. Codex availability of GPT-6.2 was not checked this pass.
+OpenAI now says: "If you're not sure where to start, use GPT-6.2 Astra, our flagship model for complex reasoning and coding." Sol is "our go-to model for everyday work, from coding to powering agents at scale". Both have a 1.05M context, 128K max output, text and image input, and reasoning efforts `low`, `medium`, `high`, `xhigh`, `max`. Prices: Astra $8/$40, Sol $2/$10 (see MODEL-RESEARCH.md). Not used by any Paperclip agent yet. The [§ OpenAI GPT-6](#openai--gpt-6-astra--61-sol--61-terra--6-luna-api-and-codex) section still covers 6.1 Terra, 6 Luna and Codex; this section lists what OpenAI's GPT-6.2 guide says. The healthcare configurations (`gpt-6.2-astra-healthcare`, `gpt-6.2-sol-healthcare`, `gpt-6-astra-healthcare`, `gpt-6.1-sol-healthcare`, 24 November 2026) are existing models with a clinical harness; no prompting guide for them was found, so they have no section.
 
 ### 1. Prompt structure recommendations
 
@@ -1283,6 +1271,15 @@ OpenAI now says: "If you're not sure where to start, use GPT-6.2 Astra, our flag
 - **Final answers:** keep them self-contained, without shorthand carried over from reasoning, tool calls or subagent instructions.
 - **Coding:** describe project conventions; reuse existing logic; skip new tests unless asked or needed for a regression; avoid unnecessary abstraction.
 - **Persistence:** ask for verification before completion; higher effort helps with final checks on long tasks.
+
+**In Codex (added 30 November 2026 from "Prompting GPT-6.2 in Codex" and the Codex models page):**
+
+- Both models are in Codex on supported plans and clients. Astra for demanding work, Sol for everyday coding: `codex exec -m gpt-6.2-sol "Review the current changes"`.
+- Describe the task the way you would to a colleague who knows the project, then tell Codex "what you'll look for when you review the work". Say what counts as finished and where to be exhaustive.
+- **Effort:** Medium for a quick survey; High for tracing one suspected cause across several systems; Extra High when several causes may interact.
+- For parallel work, say "use subagents as needed". Save Ultra for ambitious work that splits cleanly.
+- Keep `AGENTS.md` lean: requirements and conventions Codex cannot infer from the code, tests or docs.
+- For visual work, give a reference image and have Codex review the result at the size people will see it.
 
 ### 2. JSON output mechanism
 
@@ -1359,11 +1356,11 @@ result = response.output_parsed
 
 ## OpenAI — GPT-6 Astra / 6.1 Sol / 6.1 Terra / 6 Luna (API and Codex)
 
-**Provider docs URL:** [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) · [Codex models](https://learn.chatgpt.com/docs/models) · [Codex best practices](https://developers.openai.com/codex/learn/best-practices) · [AGENTS.md for Codex](https://developers.openai.com/codex/guides/agents-md) · [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
+**Provider docs URL:** [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) · [Codex models](https://learn.chatgpt.com/docs/models) · [Codex best practices](https://learn.chatgpt.com/guides/best-practices) · [AGENTS.md for Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
 **Date captured:** 2026-11-10
 **Applies to model IDs:** `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna` (API and Codex). `gpt-5.3-codex` is deprecated: already in Codex when signed in with ChatGPT, and on the API from 1 April 2027. Not covered: `gpt-6-cyber` (5 November 2026), a specialist vulnerability-research model that needs OpenAI's Daybreak setup; follow that guide if it is ever used (noted 16 November 2026). GPT-6.2 Astra and GPT-6.2 Sol (17 November 2026) have their own section, [§ OpenAI GPT-6.2](#openai--gpt-62-astra--gpt-62-sol); OpenAI now recommends GPT-6.2 Astra as the starting model.
 
-**Scope note:** Two distinct surfaces. **(A) Codex** is the agentic coding and review tool (CLI, IDE, GitHub), driven by natural-language tasks and the repo's `AGENTS.md`, not by JSON API calls. This is what Greg uses for code review, signed in with ChatGPT Plus. **(B) the OpenAI API** for programmatic calls. Codex now offers `gpt-6-astra` (most demanding work), `gpt-6.1-sol` (lower cost for repeated, long-running work), `gpt-6.1-terra` (writing and visual tasks; needs Codex CLI 0.159.0 or later) and `gpt-6-luna` (focused, high-volume tasks). Codex's config example sets `model = "gpt-6.1-sol"`. Update any script, config file or `codex exec --model` call that still names `gpt-5.3-codex` or `gpt-5.2`.
+**Scope note:** Two distinct surfaces. **(A) Codex** is the agentic coding and review tool (CLI, IDE, GitHub), driven by natural-language tasks and the repo's `AGENTS.md`, not by JSON API calls. This is what Greg uses for code review, signed in with ChatGPT Plus. **(B) the OpenAI API** for programmatic calls. Codex now recommends `gpt-6.2-astra` and `gpt-6.2-sol` first (30 November 2026; see [§ OpenAI GPT-6.2](#openai--gpt-62-astra--gpt-62-sol)). From this family it offers `gpt-6-astra` (hardest end-to-end work), `gpt-6.1-sol` (lower cost for repeated, long-running work), `gpt-6.1-terra` (writing and visual tasks; needs Codex CLI 0.159.0 or later) and `gpt-6-luna` (focused, high-volume tasks). Codex's config example sets `model = "gpt-6.1-sol"`. Update any script, config file or `codex exec --model` call that still names `gpt-5.3-codex` or `gpt-5.2`.
 
 The Codex review-gate guidance in sections 1, 3, 4 and the first worked example is from the 13 June 2026 capture. Those Codex pages were still live on 10 November 2026 but were not re-read this pass.
 
@@ -1490,7 +1487,7 @@ result = response.output_parsed
 
 ## Mistral — Large 4 / Small 4 / Ministral 3 / Codestral
 
-**Provider docs URL:** https://docs.mistral.ai/studio-api/conversations/chat-completion/prompting + https://docs.mistral.ai/inference/conversations/structured-output/custom + https://docs.mistral.ai/studio-api/conversations/reasoning
+**Provider docs URL:** https://docs.mistral.ai/inference/conversations/chat-completion/prompting + https://docs.mistral.ai/inference/conversations/structured-output/custom + https://docs.mistral.ai/inference/conversations/reasoning
 **Date captured:** 2026-11-10
 **Applies to model IDs:** `mistral-large-4-0` (Large 4), `mistral-small-2603` (Small 4), Ministral 3 (`ministral-8b-latest` in Mistral's example), Codestral
 
@@ -1583,7 +1580,7 @@ response = client.chat.parse(
 
 **Provider docs URL:** https://www.alibabacloud.com/help/en/model-studio/qwen4-max + https://www.alibabacloud.com/help/en/model-studio/qwen-structured-output + https://www.alibabacloud.com/help/en/model-studio/deep-thinking
 **Date captured:** 2026-11-23
-**Applies to model IDs:** `qwen4-max` (International / Singapore and other regions; released 16 November 2026). Not `qwen4-max-preview`, which is Token Plan only and ends on 25 November 2026 (see the Qwen3.8 section).
+**Applies to model IDs:** `qwen4-max` (International / Singapore and other regions; released 16 November 2026). `qwen4-max-preview` was retired on 25 November 2026; its ID now routes to `qwen4-max` at the standard price.
 
 Alibaba calls it the new-generation flagship multimodal Qwen, for programming, office work, front-end design and complex agent tasks. Text, image and video in, text out. 1M context; max output 131,072 (non-thinking) or 262,144 (thinking). $1.50/$4.50 per 1M tokens in Singapore, cheaper than Qwen3.8-Max (see MODEL-RESEARCH.md). It can be called through OpenAI Chat Completions, OpenAI Responses, Anthropic Messages or DashScope. Not used by any Paperclip agent yet.
 
@@ -1594,7 +1591,7 @@ The Qwen4-Max page gives no prompting advice. Use Model Studio's general prompt 
 ### 2. JSON output mechanism
 
 - Model Studio's structured-output page lists `qwen4-max` for both **JSON Object** (`response_format={"type": "json_object"}`) and **JSON Schema** (`response_format={"type": "json_schema", "json_schema": {..., "strict": True}}`) modes.
-- **Conflict on that page:** it still says "Singapore region models are not supported yet" for JSON Schema mode, yet its own JSON Schema examples call `qwen4-max` on the Singapore (`ap-southeast-1`) endpoint. Until tested, use JSON Object mode on the International endpoint and validate the result, or test JSON Schema mode first.
+- **Conflict on that page:** it still says "Singapore region models are not supported yet" for JSON Schema mode, yet its own JSON Schema examples call `qwen4-max` on the Singapore (`ap-southeast-1`) endpoint. The Qwen4-Max page lists both JSON modes as supported in Singapore, so the pages still disagree (re-read 30 November 2026). Until tested, use JSON Object mode on the International endpoint and validate the result, or test JSON Schema mode first.
 - JSON Object mode needs the word "JSON" in the system or user message (Qwen3.8 section, 10 November 2026 capture).
 - `qwen4-max` is not marked as a model that supports structured output "only in non-thinking mode", but turning thinking off for simple extraction also saves output tokens.
 
@@ -1656,7 +1653,7 @@ result = json.loads(response.choices[0].message.content)
 
 ### 7. Known anti-patterns
 
-- **Don't** build on `qwen4-max-preview`; it is Token Plan only and ends on 25 November 2026.
+- **Don't** keep `qwen4-max-preview` in code; it is retired and silently runs `qwen4-max` at the standard price.
 - **Don't** assume JSON Schema mode works on the Singapore endpoint until you have tested it; Alibaba's page contradicts itself.
 - **Don't** send JSON Object mode without the word "JSON" in the messages.
 - **Don't** leave thinking on (default `high`, budget 131,072) for simple, high-volume calls.
@@ -1672,7 +1669,7 @@ result = json.loads(response.choices[0].message.content)
 
 Not yet used by any Paperclip agent in the cloud. Filled from the stub on 10 November 2026 because the lineup moved to Qwen3.7 and 3.8.
 
-**Qwen4-Max-Preview (`qwen4-max-preview`, added 11 November 2026) is deliberately not given its own section.** It is reachable only through a Token Plan key (pay-as-you-go keys are refused) and is retired after 24:00 on 25 November 2026 (UTC+8). Its page notes, for anyone trialling it before then: thinking is on by default and set with `reasoning_effort` (`low`, `medium`, or the default `xhigh`), never together with `thinking_budget`; `max_tokens` covers thinking plus answer (up to 393,216); JSON Object and JSON Schema modes are both supported; return earlier thinking in `reasoning_content`, not `content`. Base URL `https://token-plan.ap-southeast-1.maas.aliyuncs.com`. Source: [Qwen4-Max-Preview](https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview), read 16 November 2026. The generally available `qwen4-max` (16 November 2026) has its own section, [§ Qwen4-Max](#alibaba--qwen4-max).
+**Qwen4-Max-Preview (`qwen4-max-preview`) was retired on 25 November 2026.** Its ID now routes to `qwen4-max` and is billed at the standard `qwen4-max` price (Alibaba, read 30 November 2026). Use [§ Qwen4-Max](#alibaba--qwen4-max) and that ID.
 
 ### 1. Prompt structure recommendations
 
@@ -1748,6 +1745,101 @@ result = json.loads(response.choices[0].message.content)
 - **Don't** leave thinking on for simple, high-volume calls; it is billed as output.
 - **Don't** send one-line, vague requests or long unlabelled blocks of text.
 - **Don't** leave the output format open when another system will read the result.
+
+---
+
+## Alibaba — Decision Model (decision-model)
+
+**Provider docs URL:** https://www.alibabacloud.com/help/en/model-studio/decision-model-api + https://www.alibabacloud.com/help/en/model-studio/decision-model-stable
+**Date captured:** 2026-11-30
+**Applies to model IDs:** `decision-model` (released 25 November 2026). `decision-model-preview` is the earlier text-only version with a 65,536-token context.
+
+This is not a text generator. One request carries a business `state` and up to 16 typed questions, and a single forward pass returns probabilities and confidence; it "does not generate text", so cost does not depend on output length. $0.042 per 1M input tokens, 268,288-token context. Alibaba suggests ticket routing, content moderation, agent routing and result verification. It uses the same question types as [§ Google Gemini Decision 1](#google--gemini-decision-1-decisions-api) but different request fields and limits. Not used by any Paperclip agent or app yet.
+
+### 1. Prompt structure recommendations
+
+- **`state`** (required): the thing to decide on, as a string, object or array. Objects are serialised before the model sees them. A `state` that is too long is rejected.
+- **`questions`** (required): a map of your own question IDs to question objects with `type`, `instructions` (the question or judgement criteria) and `criteria`. Up to 16 questions; latency grows almost in line with the number of questions.
+- **Images** (`decision-model` only): `image: {"url": ...}` or `images: [{"url": ...}]`, as a public URL or Base64 data URL. At most 4 images per question and 16 per request. Use HTTP for images; `client.decision.create` in DashScope Python SDK 2.0.1 has no `images` parameter.
+- The pages give no further prompt-writing advice for this model.
+
+### 2. JSON output mechanism
+
+Not applicable: structured outputs are listed as unsupported because the reply is already typed. Read `answers[<id>]`: `choice` returns `choice`, `confidence` and `probabilities`; `noul` returns `noul`, the probability of yes (0 to 1); `score` returns `score`, `confidence`, `probabilities` and `legend`. `confidence` is returned for choice and score only.
+
+### 3. Delimiter preferences
+
+Not documented. Structure comes from the request fields.
+
+### 4. Classification task framing
+
+- **`choice`:** `criteria` maps each option name to a description. 1 to 255 options. Alibaba recommends "providing all options and an `other` fallback".
+- **`noul` (yes/no):** put the question in `instructions`; `criteria` can optionally describe `true` and `false`.
+- **`score`:** `criteria` is a list of level descriptions from low to high. 2 to 255 levels, with 3 to 7 clearly distinguishable levels recommended. The result is the probability-weighted level index starting at 0, so it can fall between levels (for example 1.43).
+
+### 5. Temperature default & quirks
+
+- No temperature, thinking or output-length parameters are documented. Function calling, web search, context caching, Batch and fine-tuning are unsupported.
+- Endpoint: `POST https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/systemone` (Singapore), key in `DASHSCOPE_API_KEY`. It is not the Chat Completions endpoint.
+- SDKs: DashScope Python 2.0.1 or later (`client.decision.create`), DashScope Java 2.23.3 or later, or the TypeSafe Python SDK (`client.system_one`).
+- Rate limits in Singapore: 5,000 requests and 5,000,000 tokens a minute.
+
+### 6. Worked example
+
+The call shape follows Alibaba's own ticket-routing example. This version has not been run.
+
+```python
+import os
+import dashscope
+
+client = dashscope.Client(                 # DashScope Python SDK 2.0.1 or later
+    api_key=os.environ["DASHSCOPE_API_KEY"],
+    workspace="{WorkspaceId}",             # replace with your workspace ID
+    region="ap-southeast-1",
+)
+
+result = client.decision.create(
+    model="decision-model",
+    state=("Customer indemnifies Supplier against any third-party IP claims arising "
+           "from Customer's modifications to the Software."),
+    questions={
+        "clause_type": {
+            "type": "choice",
+            "instructions": "Which type of contract clause is this text?",
+            "criteria": {
+                "indemnification": "One party covers the other's losses or claims.",
+                "limitation_of_liability": "Caps or excludes a party's liability.",
+                "termination": "How or when the agreement can end.",
+                "confidentiality": "Duties to keep information secret.",
+                "other": "Any other kind of clause.",
+            },
+        },
+        "risk": {
+            "type": "score",
+            "instructions": "How much legal risk does this clause create for the Customer?",
+            "criteria": [
+                "Boilerplate: standard wording, no unusual exposure.",
+                "Mildly unusual: worth a note.",
+                "Noteworthy: should be reviewed.",
+                "Material exposure: needs negotiation.",
+                "Escalate: unacceptable without legal sign-off.",
+            ],
+        },
+    },
+)
+
+clause_type = result.answers["clause_type"].choice
+risk_score = round(result.answers["risk"].score) + 1   # score is 0-based; map to 1-5
+```
+
+### 7. Known anti-patterns
+
+- **Don't** call it through Chat Completions, or ask it for text, extracted values or tool calls.
+- **Don't** leave out an `other` option on choice questions.
+- **Don't** send more than 16 questions, or more than 4 images per question.
+- **Don't** expect `confidence` on yes/no answers.
+- **Don't** use many near-identical score levels; keep 3 to 7 distinct ones.
+- **Don't** build on `decision-model-preview`; it is text only with a much smaller context.
 
 ---
 
@@ -1961,7 +2053,9 @@ This file is owned by the **Researcher position** ([positions/research/researche
 
 ---
 
-_Last updated: 2026-11-23. Weekly pass: refreshed the two stale sections, Gemini 3.x (3.5 Flash now routes to 3.6 Flash; Google's current sampling rule for earlier Gemini 3 models is "keep the defaults", replacing the old "must run at 1.0") and Gemini 2.5 (1 December 2026 routing; Flash-Lite thinking corrected; unsourced May 2026 claims removed or labelled). Added sections for Gemini 4 Neon, GPT-6.2 Astra / Sol and Qwen4-Max. Noted Grok Build 0.1's end of life (19 November 2026) in the xAI section. No broken URLs found; no stubs remain. Other sections unchanged._
+_Last updated: 2026-11-30. Weekly pass: rewrote the Gemma 4 section (its old link now lands on Gemma 1 to 3 guidance; Gemma 4 has a system role, and a thinking mode that Ollama turns on by default). Added a section for Alibaba's Decision Model. Added Codex guidance to the GPT-6.2 section. Status notes for Claude Opus 4.5 and Sonnet 4.5, Grok Build 0.1 and Qwen4-Max-Preview (retired). Replaced the xAI, Mistral and Codex links that now redirect. No link was broken, no section was stale and no stubs remain. Other sections unchanged and not re-read._
+
+_Previous update 2026-11-23. Weekly pass: refreshed the two stale sections, Gemini 3.x (3.5 Flash now routes to 3.6 Flash; Google's current sampling rule for earlier Gemini 3 models is "keep the defaults", replacing the old "must run at 1.0") and Gemini 2.5 (1 December 2026 routing; Flash-Lite thinking corrected; unsourced May 2026 claims removed or labelled). Added sections for Gemini 4 Neon, GPT-6.2 Astra / Sol and Qwen4-Max. Noted Grok Build 0.1's end of life (19 November 2026) in the xAI section. No broken URLs found; no stubs remain. Other sections unchanged._
 
 _Previous update 2026-11-16. Weekly pass: added sections for Gemini 4 Carbon / Hydrogen and Gemini Decision 1 (Decisions API); added a Qwen4-Max-Preview note to the Qwen section (Token Plan only, retires after 25 November 2026, so no full section); noted `gpt-6-cyber` as out of scope in the OpenAI section; corrected the `thinking_budget` note in the Gemini 4 Argon section. No section was stale or had a broken URL; no stubs remain. Other sections unchanged._
 
