@@ -1665,7 +1665,7 @@ result = json.loads(response.choices[0].message.content)
 
 **Provider docs URL:** https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (model card, which repeats Qwen's own usage notes) + https://ollama.com/library/qwen4 + https://docs.ollama.com/capabilities/structured-outputs
 **Date captured:** 2026-12-07
-**Applies to model IDs:** `qwen4:35b-a3b-ud-q3_k_xl` (Unsloth 3-bit, imported by hand) and `qwen4:35b-a3b-q4_K_M` (Ollama library). Trial only, not assigned to any agent. Test results: [doc/plans/2026-12-07-qwen4-local-model-test.md](doc/plans/2026-12-07-qwen4-local-model-test.md).
+**Applies to model IDs:** `qwen4:35b-a3b-ud-q3_k_xl` (Unsloth 3-bit, imported by hand) and `qwen4:35b-a3b-q4_K_M` (Ollama library). **Not installed:** both were removed on 7 December 2026 after testing because they brought little benefit; kept here in case Qwen4 is reconsidered. Test results: [doc/plans/2026-12-07-qwen4-local-model-test.md](doc/plans/2026-12-07-qwen4-local-model-test.md).
 
 ### 1. Prompt structure recommendations
 

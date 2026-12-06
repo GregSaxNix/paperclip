@@ -2,6 +2,10 @@
 
 Requested by Greg on 6 December 2026: should Alibaba's Qwen4-35B-A3B (open-weight MoE, 35B total, about 3B active per token, released early December 2026) join the local lineup on the RTX 4090?
 
+## Outcome
+
+**Not kept.** Greg decided on 7 December 2026 that Qwen4 does not bring enough benefit. Both builds and the downloaded files were removed the same day (`ollama rm`, and `D:\models\qwen4-gguf` deleted). The installed lineup is unchanged. The test set stays in `evals/local-models/` for the next review.
+
 ## Verdict
 
 - **Quality:** on our offline task types it ties the current local models. Every model scored at or near full marks, so the test cannot show the "beats Qwen3.8-27B" claim. It did not find a task where Qwen4 is better.

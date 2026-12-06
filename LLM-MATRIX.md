@@ -26,7 +26,6 @@
 | Local Ollama | gemma4:26b *(Doc/Freud only)* | **FREE** | **FREE** | ollama_local | Heavy local; reserved for Doc/Freud health agents (17 GB VRAM) |
 | Local Ollama | gemma4:12b | **FREE** | **FREE** | ollama_local | **New (Jun 2026):** multimodal (text/image/audio), 256K ctx; ~8GB VRAM; faster/lighter than 26b; Apache 2.0 |
 | Qwen (local) | qwen3.8:27b | **FREE** | **FREE** | ollama_local | Coding and agent local model (Sep 2026). ~18 GB; run it on its own. Replaces Qwen2.5 and Qwen3 32B. |
-| Qwen (local, trial) | qwen4:35b-a3b-ud-q3_k_xl | **FREE** | **FREE** | ollama_local | **Installed 7 Dec 2026, not assigned to any agent.** MoE, ~3B active. ~21 GB on the card plus an 11.5 GB table in main memory; run it on its own. Same scores as the current local models in our test, and much less thinking time on maths. Candidate to replace qwen3.8:27b after a trial on one real job. Unsloth 3-bit build, imported by hand (no image input). Test: [doc/plans/2026-12-07-qwen4-local-model-test.md](doc/plans/2026-12-07-qwen4-local-model-test.md) |
 | GLM (Zhipu) | GLM-4.5-Flash / 4.7-Flash | **FREE** | **FREE** | ollama_local + apiKey | Free flash models; basic/simple tasks |
 | Qwen (Alibaba) | Qwen-Turbo | $0.05 | $0.15 | ollama_local + apiKey | Ultra-cheap simple tasks |
 | Mistral | Mistral Nemo | $0.02 | — | ollama_local + apiKey | Cheapest Mistral; minimal tasks |
