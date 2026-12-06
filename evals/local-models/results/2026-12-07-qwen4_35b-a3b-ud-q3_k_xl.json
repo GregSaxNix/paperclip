@@ -1,0 +1,206 @@
+{
+  "model": "qwen4:35b-a3b-ud-q3_k_xl",
+  "num_ctx": 32768,
+  "memory": {
+    "cold_load_s": 29.1,
+    "size_gb": 19.4,
+    "size_vram_gb": 19.4,
+    "gpu_share_pct": 100,
+    "vram_delta_mib": 20848
+  },
+  "tasks": {
+    "extract_json": {
+      "content": "{\n  \"job_title\": \"Senior Payroll Officer\",\n  \"location_town\": \"Toowoomba\",\n  \"state\": \"QLD\",\n  \"employment_type\": \"permanent_full_time\",\n  \"salary_min\": 92000,\n  \"salary_max\": 98000,\n  \"payroll_system\": \"Micropay\",\n  \"min_years_experience\": 5,\n  \"award_named\": \"SCHADS\",\n  \"office_days_per_week\": 3,\n  \"closing_date_iso\": \"2026-12-19\"\n}",
+      "thinking_chars": 0,
+      "eval_count": 139,
+      "gen_tps": 99.0,
+      "prompt_tokens": 224,
+      "prompt_tps": 49.4,
+      "load_s": 0.0,
+      "wall_s": 6.0,
+      "score": 1.0,
+      "detail": {
+        "job_title": "Senior Payroll Officer",
+        "location_town": "Toowoomba",
+        "state": "QLD",
+        "employment_type": "permanent_full_time",
+        "salary_min": 92000,
+        "salary_max": 98000,
+        "payroll_system": "Micropay",
+        "min_years_experience": 5,
+        "award_named": "SCHADS",
+        "office_days_per_week": 3,
+        "closing_date_iso": "2026-12-19"
+      }
+    },
+    "classify": {
+      "content": "{\"labels\": [\n  {\"n\": 1, \"category\": \"ai_and_tech\"},\n  {\"n\": 2, \"category\": \"personal_finance\"},\n  {\"n\": 3, \"category\": \"travel\"},\n  {\"n\": 4, \"category\": \"home_and_diy\"},\n  {\"n\": 5, \"category\": \"health_and_fitness\"},\n  {\"n\": 6, \"category\": \"cooking\"},\n  {\"n\": 7, \"category\": \"personal_finance\"},\n  {\"n\": 8, \"category\": \"music\"},\n  {\"n\": 9, \"category\": \"news_and_politics\"},\n  {\"n\": 10, \"category\": \"travel\"},\n  {\"n\": 11, \"category\": \"ai_and_tech\"},\n  {\"n\": 12, \"category\": \"home_and_diy\"}\n]}",
+      "thinking_chars": 0,
+      "eval_count": 200,
+      "gen_tps": 154.0,
+      "prompt_tokens": 275,
+      "prompt_tps": 665.3,
+      "load_s": 0.0,
+      "wall_s": 1.7,
+      "score": 1.0,
+      "detail": {
+        "1": "ai_and_tech",
+        "2": "personal_finance",
+        "3": "travel",
+        "4": "home_and_diy",
+        "5": "health_and_fitness",
+        "6": "cooking",
+        "7": "personal_finance",
+        "8": "music",
+        "9": "news_and_politics",
+        "10": "travel",
+        "11": "ai_and_tech",
+        "12": "home_and_diy"
+      }
+    },
+    "summarise": {
+      "content": "Here's a quick rundown of the Kirra Coastal Care Committee meeting:\n\n- **4,200 native seedlings** were planted over winter, exceeding the target by **600**. However, survival rates dropped to **78%** from last year's **85%**, blamed on the dry August.\n- The committee voted to accept a **$18,500** council grant for drip irrigation along the most exposed **300 metres**, with a **$4,000** matching contribution due by **31 January 2027**. The treasurer's balance of **$6,250** covers it, though autumn funds will be tight.\n- The second access path has been **deferred** until a cost estimate is prepared.\n- **Two new signs** were proposed to address people cutting through fenced areas.\n- The local **surf club** will be asked to help promote staying on marked tracks.",
+      "thinking_chars": 0,
+      "eval_count": 200,
+      "gen_tps": 137.5,
+      "prompt_tokens": 326,
+      "prompt_tps": 778.9,
+      "load_s": 0.0,
+      "wall_s": 1.9,
+      "score": 0.8,
+      "detail": {
+        "facts": 7,
+        "words": 123,
+        "text": "Here's a quick rundown of the Kirra Coastal Care Committee meeting:\n\n- **4,200 native seedlings** were planted over winter, exceeding the target by **600**. However, survival rates dropped to **78%** from last year's **85%**, blamed on the dry August.\n- The committee voted to accept a **$18,500** council grant for drip irrigation along the most exposed **300 metres**, with a **$4,000** matching contribution due by **31 January 2027**. The treasurer's balance of **$6,250** covers it, though autumn funds will be tight.\n- The second access path has been **deferred** until a cost estimate is prepared.\n- **Two new signs** were proposed to address people cutting through fenced areas.\n- The local **surf club** will be asked to help promote staying on marked tracks."
+      }
+    },
+    "code": {
+      "content": "```python\nfrom datetime import datetime, timedelta\n\n_DATE_FORMATS = (\"%d %B %Y\", \"%d %b %Y\")\n\n\ndef _parse_date(value: str) -> datetime:\n    \"\"\"Parse an Australian long-form date such as '27 June 2026'.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"dates must be strings\")\n    text = \" \".join(value.split())\n    if not text:\n        raise ValueError(\"date string is empty\")\n    for fmt in _DATE_FORMATS:\n        try:\n            return datetime.strptime(text, fmt)\n        except ValueError:\n            continue\n    raise ValueError(\"unrecognised date format: %r\" % (value,))\n\n\ndef business_days_between(start: str, end: str) -> int:\n    \"\"\"\n    Count weekdays (Mon-Fri) from `start` up to but not including `end`.\n\n    Both arguments are date strings in Australian long form, e.g. \"27 June 2026\".\n    Returns 0 if `end` is on or before `start`. Public holidays are ignored.\n    \"\"\"\n    s = _parse_date(start)\n    e = _parse_date(end)\n\n    total_days = (e - s).days\n    if total_days <= 0:\n        return 0\n\n    whole_weeks, remainder = divmod(total_days, 7)\n    count = whole_weeks * 5\n\n    day = s\n    for _ in range(remainder):\n        if day.weekday() < 5:  # 0=Mon ... 4=Fri\n            count += 1\n        day += timedelta(days=1)\n\n    return count\n\n```",
+      "thinking_chars": 2311,
+      "eval_count": 1011,
+      "gen_tps": 131.4,
+      "prompt_tokens": 145,
+      "prompt_tps": 636.1,
+      "load_s": 0.0,
+      "wall_s": 8.0,
+      "score": 1.0,
+      "detail": {
+        "error": "",
+        "code": "from datetime import datetime, timedelta\n\n_DATE_FORMATS = (\"%d %B %Y\", \"%d %b %Y\")\n\n\ndef _parse_date(value: str) -> datetime:\n    \"\"\"Parse an Australian long-form date such as '27 June 2026'.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"dates must be strings\")\n    text = \" \".join(value.split())\n    if not text:\n        raise ValueError(\"date string is empty\")\n    for fmt in _DATE_FORMATS:\n        try:\n            return datetime.strptime(text, fmt)\n        except ValueError:\n            continue\n    raise ValueError(\"unrecognised date format: %r\" % (value,))\n\n\ndef business_days_between(start: str, end: str) -> int:\n    \"\"\"\n    Count weekdays (Mon-Fri) from `start` up to but not including `end`.\n\n    Both arguments are date strings in Australian long form, e.g. \"27 June 2026\".\n    Returns 0 if `end` is on or before `start`. Public holidays are ignored.\n    \"\"\"\n    s = _parse_date(start)\n    e = _parse_date(end)\n\n    total_days = (e - s).days\n    if total_days <= 0:\n        return 0\n\n    whole_weeks, remainder = divmod(total_days, 7)\n    count = whole_weeks * 5\n\n    day = s\n    for _ in range(remainder):\n        if day.weekday() < 5:  # 0=Mon ... 4=Fri\n            count += 1\n        day += timedelta(days=1)\n\n    return count\n\n"
+      }
+    },
+    "code_hard": {
+      "content": "```python\nimport re\n\n\n_TIME_RE = re.compile(\n    r'^\\s*(\\d{1,2})\\s*(?::\\s*(\\d{1,2}))?\\s*(?:\\d{1,2}\\s*)?([ap])\\.?\\s*m\\.?\\s*$',\n    re.IGNORECASE\n)\n\n\ndef _parse_time(text):\n    m = _TIME_RE.match(text)\n    if not m:\n        return None\n    hour = int(m.group(1))\n    minute = int(m.group(2)) if m.group(2) is not None else 0\n    meridiem = m.group(3).lower()\n    hour %= 12\n    if meridiem == 'p':\n        hour += 12\n    return hour * 60 + minute\n\n\ndef free_minutes(busy: list) -> int:\n    day_start = 8 * 60\n    day_end = 18 * 60\n    intervals = []\n\n    for item in busy:\n        if not isinstance(item, str):\n            continue\n        parts = item.split('-')\n        if len(parts) != 2:\n            continue\n        start = _parse_time(parts[0])\n        end = _parse_time(parts[1])\n        if start is None or end is None:\n            continue\n        start = max(start, day_start)\n        end = min(end, day_end)\n        if end > start:\n            intervals.append((start, end))\n\n    intervals.sort()\n\n    free = 0\n    current_end = day_start\n    for start, end in intervals:\n        if start > current_end:\n            free += start - current_end\n        if end > current_end:\n            current_end = end\n    free += day_end - current_end\n    return free\n\n```",
+      "thinking_chars": 2563,
+      "eval_count": 1244,
+      "gen_tps": 129.0,
+      "prompt_tokens": 207,
+      "prompt_tps": 879.9,
+      "load_s": 0.0,
+      "wall_s": 9.9,
+      "score": 1.0,
+      "detail": {
+        "error": "",
+        "code": "import re\n\n\n_TIME_RE = re.compile(\n    r'^\\s*(\\d{1,2})\\s*(?::\\s*(\\d{1,2}))?\\s*(?:\\d{1,2}\\s*)?([ap])\\.?\\s*m\\.?\\s*$',\n    re.IGNORECASE\n)\n\n\ndef _parse_time(text):\n    m = _TIME_RE.match(text)\n    if not m:\n        return None\n    hour = int(m.group(1))\n    minute = int(m.group(2)) if m.group(2) is not None else 0\n    meridiem = m.group(3).lower()\n    hour %= 12\n    if meridiem == 'p':\n        hour += 12\n    return hour * 60 + minute\n\n\ndef free_minutes(busy: list) -> int:\n    day_start = 8 * 60\n    day_end = 18 * 60\n    intervals = []\n\n    for item in busy:\n        if not isinstance(item, str):\n            continue\n        parts = item.split('-')\n        if len(parts) != 2:\n            continue\n        start = _parse_time(parts[0])\n        end = _parse_time(parts[1])\n        if start is None or end is None:\n            continue\n        start = max(start, day_start)\n        end = min(end, day_end)\n        if end > start:\n            intervals.append((start, end))\n\n    intervals.sort()\n\n    free = 0\n    current_end = day_start\n    for start, end in intervals:\n        if start > current_end:\n            free += start - current_end\n        if end > current_end:\n            current_end = end\n    free += day_end - current_end\n    return free\n\n"
+      }
+    },
+    "reasoning": {
+      "gen_tps": 140.3,
+      "prompt_tps": 788.5,
+      "wall_s": 2.3,
+      "eval_count": 2540,
+      "thinking_chars": 3691,
+      "load_s": 0.0,
+      "prompt_tokens": 99,
+      "content": "",
+      "score": 1.0,
+      "detail": [
+        {
+          "answer": 48,
+          "gold": 48,
+          "ok": true,
+          "eval_count": 63
+        },
+        {
+          "answer": 6578,
+          "gold": 6578,
+          "ok": true,
+          "eval_count": 42
+        },
+        {
+          "answer": 12,
+          "gold": 12,
+          "ok": true,
+          "eval_count": 70
+        },
+        {
+          "answer": 845,
+          "gold": 845,
+          "ok": true,
+          "eval_count": 130
+        },
+        {
+          "answer": 23574,
+          "gold": 23574,
+          "ok": true,
+          "eval_count": 1913
+        },
+        {
+          "answer": 210,
+          "gold": 210,
+          "ok": true,
+          "eval_count": 160
+        },
+        {
+          "answer": 74,
+          "gold": 74,
+          "ok": true,
+          "eval_count": 53
+        },
+        {
+          "answer": 130,
+          "gold": 130,
+          "ok": true,
+          "eval_count": 109
+        }
+      ]
+    },
+    "long_context_16k": {
+      "content": "1998",
+      "thinking_chars": 0,
+      "eval_count": 5,
+      "gen_tps": 79.9,
+      "prompt_tokens": 23446,
+      "prompt_tps": 5412.6,
+      "load_s": 0.0,
+      "wall_s": 4.5,
+      "score": 1.0,
+      "detail": "1998"
+    },
+    "email_writing": {
+      "content": "Subject: Shortlist and Interview Availability\n\nHi Priya,\n\nI hope you are well. I wanted to confirm that we will be sending across the shortlist for your Finance Manager role by 15 December 2026. The candidates have been prioritised by experience to ensure you meet the strongest talent first.\n\nCould you please hold 18 December 2026 for interviews? We will be in touch closer to the time to confirm scheduling and any logistics.\n\nPlease let me know if that date works for you or if you have any questions in the meantime.\n\nWarm regards,\nGreg",
+      "thinking_chars": 0,
+      "eval_count": 126,
+      "gen_tps": 107.6,
+      "prompt_tokens": 149,
+      "prompt_tps": 738.4,
+      "load_s": 0.0,
+      "wall_s": 1.6,
+      "score": 1.0,
+      "detail": {
+        "checks": {
+          "under_120_words": true,
+          "no_em_dash": true,
+          "date_15": true,
+          "date_18": true,
+          "aus_spelling": true,
+          "signed_greg": true,
+          "no_us_date": true
+        },
+        "text": "Subject: Shortlist and Interview Availability\n\nHi Priya,\n\nI hope you are well. I wanted to confirm that we will be sending across the shortlist for your Finance Manager role by 15 December 2026. The candidates have been prioritised by experience to ensure you meet the strongest talent first.\n\nCould you please hold 18 December 2026 for interviews? We will be in touch closer to the time to confirm scheduling and any logistics.\n\nPlease let me know if that date works for you or if you have any questions in the meantime.\n\nWarm regards,\nGreg"
+      }
+    }
+  },
+  "ollama_version": "0.40.21",
+  "run_at": "2026-12-07T00:56+10:00"
+}

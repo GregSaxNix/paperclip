@@ -1,0 +1,44 @@
+{
+  "qwen4:35b-a3b-ud-q3_k_xl": {
+    "code": [
+      {
+        "pass": true,
+        "wall_s": 26.4,
+        "gen_tps": 123.6,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 9.5,
+        "gen_tps": 137.1,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 6.1,
+        "gen_tps": 147.2,
+        "error": ""
+      }
+    ],
+    "code_hard": [
+      {
+        "pass": true,
+        "wall_s": 10.7,
+        "gen_tps": 126.0,
+        "error": ""
+      },
+      {
+        "pass": false,
+        "wall_s": 9.0,
+        "gen_tps": 135.7,
+        "error": "paaej5kh\\t.py\", line 58, in <module>\n    assert free_minutes([\"9am-10am\", \"9:30am - 11am\", \"12pm-1pm\"]) == 420\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      {
+        "pass": true,
+        "wall_s": 10.1,
+        "gen_tps": 142.9,
+        "error": ""
+      }
+    ]
+  }
+}

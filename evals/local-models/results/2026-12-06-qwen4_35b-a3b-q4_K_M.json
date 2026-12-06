@@ -1,0 +1,206 @@
+{
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "num_ctx": 32768,
+  "memory": {
+    "cold_load_s": 103.7,
+    "size_gb": 36.9,
+    "size_vram_gb": 20.4,
+    "gpu_share_pct": 55,
+    "vram_delta_mib": 21468
+  },
+  "tasks": {
+    "extract_json": {
+      "content": "{\n  \"job_title\": \"Senior Payroll Officer\",\n  \"location_town\": \"Toowoomba\",\n  \"state\": \"QLD\",\n  \"employment_type\": \"permanent_full_time\",\n  \"salary_min\": 92000,\n  \"salary_max\": 98000,\n  \"payroll_system\": \"Micropay\",\n  \"min_years_experience\": 5,\n  \"award_named\": \"SCHADS\",\n  \"office_days_per_week\": 3,\n  \"closing_date_iso\": \"2026-12-19\"\n}",
+      "thinking_chars": 0,
+      "eval_count": 139,
+      "gen_tps": 69.1,
+      "prompt_tokens": 224,
+      "prompt_tps": 437.2,
+      "load_s": 0.0,
+      "wall_s": 2.6,
+      "score": 1.0,
+      "detail": {
+        "job_title": "Senior Payroll Officer",
+        "location_town": "Toowoomba",
+        "state": "QLD",
+        "employment_type": "permanent_full_time",
+        "salary_min": 92000,
+        "salary_max": 98000,
+        "payroll_system": "Micropay",
+        "min_years_experience": 5,
+        "award_named": "SCHADS",
+        "office_days_per_week": 3,
+        "closing_date_iso": "2026-12-19"
+      }
+    },
+    "classify": {
+      "content": "{\n  \"labels\": [\n    { \"n\": 1, \"category\": \"ai_and_tech\" },\n    { \"n\": 2, \"category\": \"personal_finance\" },\n    { \"n\": 3, \"category\": \"travel\" },\n    { \"n\": 4, \"category\": \"home_and_diy\" },\n    { \"n\": 5, \"category\": \"health_and_fitness\" },\n    { \"n\": 6, \"category\": \"cooking\" },\n    { \"n\": 7, \"category\": \"personal_finance\" },\n    { \"n\": 8, \"category\": \"music\" },\n    { \"n\": 9, \"category\": \"news_and_politics\" },\n    { \"n\": 10, \"category\": \"travel\" },\n    { \"n\": 11, \"category\": \"ai_and_tech\" },\n    { \"n\": 12, \"category\": \"home_and_diy\" }\n  ]\n}",
+      "thinking_chars": 0,
+      "eval_count": 230,
+      "gen_tps": 114.2,
+      "prompt_tokens": 275,
+      "prompt_tps": 519.5,
+      "load_s": 0.0,
+      "wall_s": 2.6,
+      "score": 1.0,
+      "detail": {
+        "1": "ai_and_tech",
+        "2": "personal_finance",
+        "3": "travel",
+        "4": "home_and_diy",
+        "5": "health_and_fitness",
+        "6": "cooking",
+        "7": "personal_finance",
+        "8": "music",
+        "9": "news_and_politics",
+        "10": "travel",
+        "11": "ai_and_tech",
+        "12": "home_and_diy"
+      }
+    },
+    "summarise": {
+      "content": "Here is the summary:\n\n- Volunteers planted **4,200** native seedlings over winter \u2014 **600** above target \u2014 but **12-week** survival dropped to **78%** (from **85%** last year) due to the dry August.\n- Council offered a **$18,500** grant for drip irrigation along the most exposed **300 metres**, requiring a **$4,000** matching contribution by **31 January 2027**.\n- The committee's current balance is **$6,250**, making the match affordable but leaving little for autumn planting.\n- Members voted to accept the grant and to defer a second access path until a cost estimate is available.\n- Two new signs were proposed to address track incursion, and the local surf club will help promote staying on marked tracks.",
+      "thinking_chars": 0,
+      "eval_count": 185,
+      "gen_tps": 93.8,
+      "prompt_tokens": 326,
+      "prompt_tps": 592.5,
+      "load_s": 0.0,
+      "wall_s": 2.6,
+      "score": 0.8,
+      "detail": {
+        "facts": 7,
+        "words": 115,
+        "text": "Here is the summary:\n\n- Volunteers planted **4,200** native seedlings over winter \u2014 **600** above target \u2014 but **12-week** survival dropped to **78%** (from **85%** last year) due to the dry August.\n- Council offered a **$18,500** grant for drip irrigation along the most exposed **300 metres**, requiring a **$4,000** matching contribution by **31 January 2027**.\n- The committee's current balance is **$6,250**, making the match affordable but leaving little for autumn planting.\n- Members voted to accept the grant and to defer a second access path until a cost estimate is available.\n- Two new signs were proposed to address track incursion, and the local surf club will help promote staying on marked tracks."
+      }
+    },
+    "code": {
+      "content": "```python\n\"\"\"Count weekdays between two dates given in Australian long form.\"\"\"\n\nimport datetime\n\n_MONTHS = [\n    \"\",  # index 0 unused\n    \"january\", \"february\", \"march\", \"april\", \"may\", \"june\",\n    \"july\", \"august\", \"september\", \"october\", \"november\", \"december\",\n]\n\n_MONTH_LOOKUP = {}\nfor _num, _name in enumerate(_MONTHS, start=1):\n    _MONTH_LOOKUP[_name] = _num\n    _MONTH_LOOKUP[_name[:3]] = _num\n\n\ndef _parse_date(text: str) -> datetime.date:\n    \"\"\"Parse a date written like '27 June 2026' (whitespace tolerant).\"\"\"\n    parts = text.split()\n    if len(parts) != 3:\n        raise ValueError(f\"Unrecognised date: {text!r}\")\n    day_text, month_text, year_text = parts\n    if not day_text.isdigit() or not year_text.isdigit():\n        raise ValueError(f\"Unrecognised date: {text!r}\")\n    month = _MONTH_LOOKUP.get(month_text.strip(\".,\").lower())\n    if month is None:\n        raise ValueError(f\"Unrecognised month in date: {text!r}\")\n    return datetime.date(int(year_text), month, int(day_text))\n\n\ndef business_days_between(start: str, end: str) -> int:\n    \"\"\"\n    Return the number of weekdays (Monday to Friday) from start to end,\n    counting start but not end. Returns 0 if end is on or before start.\n    \"\"\"\n    start_date = _parse_date(start)\n    end_date = _parse_date(end)\n\n    if end_date <= start_date:\n        return 0\n\n    count = 0\n    current = start_date\n    one_day = datetime.timedelta(days=1)\n    while current < end_date:\n        if current.weekday() < 5:  # Monday == 0 ... Friday == 4\n            count += 1\n        current += one_day\n    return count\n\n\nif __name__ == \"__main__\":\n    print(business_days_between(\"27 June 2026\", \"4 July 2026\"))\n    print(business_days_between(\"4 July 2026\", \"27 June 2026\"))\n    print(business_days_between(\"27 June 2026\", \"27 June 2026\"))\n```",
+      "thinking_chars": 1912,
+      "eval_count": 1030,
+      "gen_tps": 84.2,
+      "prompt_tokens": 145,
+      "prompt_tps": 437.6,
+      "load_s": 0.0,
+      "wall_s": 12.6,
+      "score": 0.0,
+      "detail": {
+        "error": "^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp8t0s2y_j\\t.py\", line 36, in business_days_between\n    start_date = _parse_date(start)\n  File \"C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp8t0s2y_j\\t.py\", line 28, in _parse_date\n    return datetime.date(int(year_text), month, int(day_text))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: month must be in 1..12\n",
+        "code": "\"\"\"Count weekdays between two dates given in Australian long form.\"\"\"\n\nimport datetime\n\n_MONTHS = [\n    \"\",  # index 0 unused\n    \"january\", \"february\", \"march\", \"april\", \"may\", \"june\",\n    \"july\", \"august\", \"september\", \"october\", \"november\", \"december\",\n]\n\n_MONTH_LOOKUP = {}\nfor _num, _name in enumerate(_MONTHS, start=1):\n    _MONTH_LOOKUP[_name] = _num\n    _MONTH_LOOKUP[_name[:3]] = _num\n\n\ndef _parse_date(text: str) -> datetime.date:\n    \"\"\"Parse a date written like '27 June 2026' (whitespace tolerant).\"\"\"\n    parts = text.split()\n    if len(parts) != 3:\n        raise ValueError(f\"Unrecognised date: {text!r}\")\n    day_text, month_text, year_text = parts\n    if not day_text.isdigit() or not year_text.isdigit():\n        raise ValueError(f\"Unrecognised date: {text!r}\")\n    month = _MONTH_LOOKUP.get(month_text.strip(\".,\").lower())\n    if month is None:\n        raise ValueError(f\"Unrecognised month in date: {text!r}\")\n    return datetime.date(int(year_text), month, int(day_text))\n\n\ndef business_days_between(start: str, end: str) -> int:\n    \"\"\"\n    Return the number of weekdays (Monday to Friday) from start to end,\n    counting start but not end. Returns 0 if end is on or before start.\n    \"\"\"\n    start_date = _parse_date(start)\n    end_date = _parse_date(end)\n\n    if end_date <= start_date:\n        return 0\n\n    count = 0\n    current = start_date\n    one_day = datetime.timedelta(days=1)\n    while current < end_date:\n        if current.weekday() < 5:  # Monday == 0 ... Friday == 4\n            count += 1\n        current += one_day\n    return count\n\n\nif __name__ == \"__main__\":\n    print(business_days_between(\"27 June 2026\", \"4 July 2026\"))\n    print(business_days_between(\"4 July 2026\", \"27 June 2026\"))\n    print(business_days_between(\"27 June 2026\", \"27 June 2026\"))\n"
+      }
+    },
+    "code_hard": {
+      "content": "```python\nimport re\nfrom typing import Iterable, List\n\n_START = 8 * 60   # 8:00 am\n_END = 18 * 60    # 6:00 pm\n_WINDOW = _END - _START\n\n_TIME_RE = re.compile(r'^(\\d{1,2})(?::(\\d{1,2}))?(am|pm)?$')\n_DASHES = re.compile(r'[\\u2010-\\u2015\\u2212\\uFF0D/]')\n\n\ndef _parse_time(text: str) -> int:\n    \"\"\"Convert a 12-hour time string ('9:15am', '1PM', '12', ...) to minutes since midnight.\"\"\"\n    cleaned = re.sub(r'\\s+', '', text.strip().lower()).replace('.', '')\n    m = _TIME_RE.match(cleaned)\n    if not m:\n        raise ValueError(\"Invalid time: %r\" % (text,))\n    hour = int(m.group(1))\n    minute = int(m.group(2)) if m.group(2) is not None else 0\n    suffix = m.group(3)\n    if minute > 59:\n        raise ValueError(\"Invalid minutes in %r\" % (text,))\n    if minute < 0 or hour > 23:\n        raise ValueError(\"Invalid hour in %r\" % (text,))\n    if suffix == 'am':\n        hour = 0 if hour == 12 else hour\n    elif suffix == 'pm':\n        hour = 12 if hour == 12 else hour\n    return hour * 60 + minute\n\n\ndef _split_period(text: str):\n    norm = _DASHES.sub('-', text)\n    chunks = [c for c in norm.split('-') if c.strip()]\n    if len(chunks) != 2:\n        raise ValueError(\"Invalid busy period: %r\" % (text,))\n    return _parse_time(chunks[0]), _parse_time(chunks[1])\n\n\ndef free_minutes(busy: Iterable[str]) -> int:\n    \"\"\"Minutes between 8:00am and 6:00pm not covered by any busy period.\"\"\"\n    if not busy:\n        return _WINDOW\n\n    pieces: List[tuple] = []\n    for item in busy:\n        if item is None:\n            continue\n        start, end = _split_period(item)\n        if end < start:          # wraps past midnight\n            end += 24 * 60\n        if end <= start:         # zero-length period covers nothing\n            continue\n        # consider shifts by a full day so wrap-around coverage is handled\n        for shift in (-24 * 60, 0, 24 * 60):\n            pieces.append((start + shift, end + shift))\n\n    if not pieces:\n        return _WINDOW\n\n    pieces.sort()\n    covered = 0\n    cur_s = cur_e = None\n    for s, e in pieces:\n        s = max(s, _START)\n        e = min(e, _END)\n        if s >= e:\n            continue\n        if cur_s is None:\n            cur_s, cur_e = s, e\n        elif s <= cur_e:\n            cur_e = max(cur_e, e)\n        else:\n            covered += cur_e - cur_s\n            cur_s, cur_e = s, e\n    if cur_s is not None:\n        covered += cur_e - cur_s\n\n    return _WINDOW - covered\n```",
+      "thinking_chars": 6558,
+      "eval_count": 3051,
+      "gen_tps": 86.8,
+      "prompt_tokens": 207,
+      "prompt_tps": 584.2,
+      "load_s": 0.0,
+      "wall_s": 35.5,
+      "score": 0.0,
+      "detail": {
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp7d9awo_c\\t.py\", line 84, in <module>\n    assert free_minutes([\"9am-10am\", \"9:30am - 11am\", \"12pm-1pm\"]) == 420\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "code": "import re\nfrom typing import Iterable, List\n\n_START = 8 * 60   # 8:00 am\n_END = 18 * 60    # 6:00 pm\n_WINDOW = _END - _START\n\n_TIME_RE = re.compile(r'^(\\d{1,2})(?::(\\d{1,2}))?(am|pm)?$')\n_DASHES = re.compile(r'[\\u2010-\\u2015\\u2212\\uFF0D/]')\n\n\ndef _parse_time(text: str) -> int:\n    \"\"\"Convert a 12-hour time string ('9:15am', '1PM', '12', ...) to minutes since midnight.\"\"\"\n    cleaned = re.sub(r'\\s+', '', text.strip().lower()).replace('.', '')\n    m = _TIME_RE.match(cleaned)\n    if not m:\n        raise ValueError(\"Invalid time: %r\" % (text,))\n    hour = int(m.group(1))\n    minute = int(m.group(2)) if m.group(2) is not None else 0\n    suffix = m.group(3)\n    if minute > 59:\n        raise ValueError(\"Invalid minutes in %r\" % (text,))\n    if minute < 0 or hour > 23:\n        raise ValueError(\"Invalid hour in %r\" % (text,))\n    if suffix == 'am':\n        hour = 0 if hour == 12 else hour\n    elif suffix == 'pm':\n        hour = 12 if hour == 12 else hour\n    return hour * 60 + minute\n\n\ndef _split_period(text: str):\n    norm = _DASHES.sub('-', text)\n    chunks = [c for c in norm.split('-') if c.strip()]\n    if len(chunks) != 2:\n        raise ValueError(\"Invalid busy period: %r\" % (text,))\n    return _parse_time(chunks[0]), _parse_time(chunks[1])\n\n\ndef free_minutes(busy: Iterable[str]) -> int:\n    \"\"\"Minutes between 8:00am and 6:00pm not covered by any busy period.\"\"\"\n    if not busy:\n        return _WINDOW\n\n    pieces: List[tuple] = []\n    for item in busy:\n        if item is None:\n            continue\n        start, end = _split_period(item)\n        if end < start:          # wraps past midnight\n            end += 24 * 60\n        if end <= start:         # zero-length period covers nothing\n            continue\n        # consider shifts by a full day so wrap-around coverage is handled\n        for shift in (-24 * 60, 0, 24 * 60):\n            pieces.append((start + shift, end + shift))\n\n    if not pieces:\n        return _WINDOW\n\n    pieces.sort()\n    covered = 0\n    cur_s = cur_e = None\n    for s, e in pieces:\n        s = max(s, _START)\n        e = min(e, _END)\n        if s >= e:\n            continue\n        if cur_s is None:\n            cur_s, cur_e = s, e\n        elif s <= cur_e:\n            cur_e = max(cur_e, e)\n        else:\n            covered += cur_e - cur_s\n            cur_s, cur_e = s, e\n    if cur_s is not None:\n        covered += cur_e - cur_s\n\n    return _WINDOW - covered\n"
+      }
+    },
+    "reasoning": {
+      "gen_tps": 101.7,
+      "prompt_tps": 497.1,
+      "wall_s": 3.5,
+      "eval_count": 2739,
+      "thinking_chars": 4454,
+      "load_s": 0.0,
+      "prompt_tokens": 99,
+      "content": "",
+      "score": 1.0,
+      "detail": [
+        {
+          "answer": 48,
+          "gold": 48,
+          "ok": true,
+          "eval_count": 166
+        },
+        {
+          "answer": 6578,
+          "gold": 6578,
+          "ok": true,
+          "eval_count": 79
+        },
+        {
+          "answer": 12,
+          "gold": 12,
+          "ok": true,
+          "eval_count": 72
+        },
+        {
+          "answer": 845,
+          "gold": 845,
+          "ok": true,
+          "eval_count": 97
+        },
+        {
+          "answer": 23574,
+          "gold": 23574,
+          "ok": true,
+          "eval_count": 1809
+        },
+        {
+          "answer": 210,
+          "gold": 210,
+          "ok": true,
+          "eval_count": 378
+        },
+        {
+          "answer": 74,
+          "gold": 74,
+          "ok": true,
+          "eval_count": 52
+        },
+        {
+          "answer": 130,
+          "gold": 130,
+          "ok": true,
+          "eval_count": 86
+        }
+      ]
+    },
+    "long_context_16k": {
+      "content": "1998",
+      "thinking_chars": 0,
+      "eval_count": 5,
+      "gen_tps": 36.0,
+      "prompt_tokens": 23446,
+      "prompt_tps": 1977.2,
+      "load_s": 0.0,
+      "wall_s": 12.1,
+      "score": 1.0,
+      "detail": "1998"
+    },
+    "email_writing": {
+      "content": "Subject: Finance Manager Role \u2013 Shortlist & Interview Dates\n\nHi Priya,\n\nJust confirming that the shortlist for your Finance Manager role will be sent across on 15 December 2026. I have prioritised candidates by their relevant experience, so the shortlist should reflect strong industry fit across the board.\n\nPlease hold 18 December 2026 for interviews so we can get things moving as soon as possible. I will be in touch closer to the date with times and formats.\n\nLet me know if you have any questions in the meantime.\n\nKind regards,\nGreg",
+      "thinking_chars": 0,
+      "eval_count": 125,
+      "gen_tps": 84.6,
+      "prompt_tokens": 149,
+      "prompt_tps": 387.3,
+      "load_s": 0.0,
+      "wall_s": 2.1,
+      "score": 1.0,
+      "detail": {
+        "checks": {
+          "under_120_words": true,
+          "no_em_dash": true,
+          "date_15": true,
+          "date_18": true,
+          "aus_spelling": true,
+          "signed_greg": true,
+          "no_us_date": true
+        },
+        "text": "Subject: Finance Manager Role \u2013 Shortlist & Interview Dates\n\nHi Priya,\n\nJust confirming that the shortlist for your Finance Manager role will be sent across on 15 December 2026. I have prioritised candidates by their relevant experience, so the shortlist should reflect strong industry fit across the board.\n\nPlease hold 18 December 2026 for interviews so we can get things moving as soon as possible. I will be in touch closer to the date with times and formats.\n\nLet me know if you have any questions in the meantime.\n\nKind regards,\nGreg"
+      }
+    }
+  },
+  "ollama_version": "0.40.21",
+  "run_at": "2026-12-06T22:39+10:00"
+}

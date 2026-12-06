@@ -1,0 +1,606 @@
+{
+  "qwen4:35b-a3b-q4_K_M": {
+    "correct": 16,
+    "of": 16,
+    "total_wall_s": 66,
+    "rows": [
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 26.6,
+        "tokens": 64,
+        "gen_tps": 103.7
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 2.9,
+        "tokens": 279,
+        "gen_tps": 103.2
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 0.9,
+        "tokens": 70,
+        "gen_tps": 96.9
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 10.0,
+        "tokens": 949,
+        "gen_tps": 97.9
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 1.4,
+        "tokens": 120,
+        "gen_tps": 104.6
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 1.7,
+        "tokens": 116,
+        "gen_tps": 82.5
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 1.7,
+        "tokens": 146,
+        "gen_tps": 98.7
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 1.6,
+        "tokens": 109,
+        "gen_tps": 84.6
+      },
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 0.7,
+        "tokens": 64,
+        "gen_tps": 138.2
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 2.6,
+        "tokens": 255,
+        "gen_tps": 105.8
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 0.8,
+        "tokens": 70,
+        "gen_tps": 115.5
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 8.8,
+        "tokens": 926,
+        "gen_tps": 108.1
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 1.6,
+        "tokens": 153,
+        "gen_tps": 105.0
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 1.2,
+        "tokens": 118,
+        "gen_tps": 107.1
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 2.3,
+        "tokens": 206,
+        "gen_tps": 96.5
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 1.0,
+        "tokens": 97,
+        "gen_tps": 104.8
+      }
+    ]
+  },
+  "gemma4:26b": {
+    "correct": 16,
+    "of": 16,
+    "total_wall_s": 288,
+    "rows": [
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 22.7,
+        "tokens": 706,
+        "gen_tps": 257.2
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 16.4,
+        "tokens": 3978,
+        "gen_tps": 244.5
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 8.1,
+        "tokens": 2062,
+        "gen_tps": 259.3
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 47.4,
+        "tokens": 11488,
+        "gen_tps": 243.0
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 16.5,
+        "tokens": 3898,
+        "gen_tps": 239.1
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 8.7,
+        "tokens": 2358,
+        "gen_tps": 277.0
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 11.7,
+        "tokens": 3183,
+        "gen_tps": 275.5
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 13.1,
+        "tokens": 3112,
+        "gen_tps": 239.5
+      },
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 4.8,
+        "tokens": 1301,
+        "gen_tps": 279.1
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 12.7,
+        "tokens": 3496,
+        "gen_tps": 277.4
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 12.8,
+        "tokens": 3668,
+        "gen_tps": 289.4
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 65.8,
+        "tokens": 17332,
+        "gen_tps": 264.1
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 15.1,
+        "tokens": 4004,
+        "gen_tps": 267.8
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 13.3,
+        "tokens": 3640,
+        "gen_tps": 275.9
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 9.7,
+        "tokens": 2668,
+        "gen_tps": 278.4
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 9.0,
+        "tokens": 2104,
+        "gen_tps": 235.8
+      }
+    ]
+  },
+  "qwen3.8:27b": {
+    "correct": 16,
+    "of": 16,
+    "total_wall_s": 103,
+    "rows": [
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 18.6,
+        "tokens": 223,
+        "gen_tps": 127.1
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 2.5,
+        "tokens": 310,
+        "gen_tps": 132.5
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 2.7,
+        "tokens": 279,
+        "gen_tps": 111.1
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 15.5,
+        "tokens": 2184,
+        "gen_tps": 143.1
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 2.4,
+        "tokens": 289,
+        "gen_tps": 135.1
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 2.7,
+        "tokens": 313,
+        "gen_tps": 128.2
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 2.6,
+        "tokens": 258,
+        "gen_tps": 109.4
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 2.1,
+        "tokens": 190,
+        "gen_tps": 102.8
+      },
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 3.6,
+        "tokens": 447,
+        "gen_tps": 131.6
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 3.2,
+        "tokens": 364,
+        "gen_tps": 119.8
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 2.8,
+        "tokens": 335,
+        "gen_tps": 129.5
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 33.9,
+        "tokens": 3540,
+        "gen_tps": 104.9
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 2.8,
+        "tokens": 308,
+        "gen_tps": 121.8
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 3.1,
+        "tokens": 352,
+        "gen_tps": 119.8
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 1.9,
+        "tokens": 182,
+        "gen_tps": 105.6
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 3.0,
+        "tokens": 337,
+        "gen_tps": 118.9
+      }
+    ]
+  },
+  "gemma4:12b": {
+    "correct": 16,
+    "of": 16,
+    "total_wall_s": 1790,
+    "rows": [
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 13.8,
+        "tokens": 413,
+        "gen_tps": 95.6
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 104.1,
+        "tokens": 9234,
+        "gen_tps": 88.8
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 100.4,
+        "tokens": 8916,
+        "gen_tps": 89.0
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 374.1,
+        "tokens": 32188,
+        "gen_tps": 86.1
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 74.0,
+        "tokens": 6613,
+        "gen_tps": 89.7
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 63.1,
+        "tokens": 5665,
+        "gen_tps": 90.0
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 234.3,
+        "tokens": 20388,
+        "gen_tps": 87.1
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 44.7,
+        "tokens": 4048,
+        "gen_tps": 91.1
+      },
+      {
+        "q": "How many trailing zeros does 125! (125 f",
+        "answer": 31,
+        "gold": 31,
+        "ok": true,
+        "wall_s": 10.3,
+        "tokens": 973,
+        "gen_tps": 95.8
+      },
+      {
+        "q": "How many integers from 1 to 1000 inclusi",
+        "answer": 401,
+        "gold": 401,
+        "ok": true,
+        "wall_s": 68.6,
+        "tokens": 6154,
+        "gen_tps": 89.9
+      },
+      {
+        "q": "What is the sum of all positive divisors",
+        "answer": 1170,
+        "gold": 1170,
+        "ok": true,
+        "wall_s": 25.2,
+        "tokens": 2342,
+        "gen_tps": 93.4
+      },
+      {
+        "q": "How many days are there from 26 January ",
+        "answer": 14194,
+        "gold": 14194,
+        "ok": true,
+        "wall_s": 308.5,
+        "tokens": 26650,
+        "gen_tps": 86.4
+      },
+      {
+        "q": "In how many ways can a 2 by 10 board be ",
+        "answer": 89,
+        "gold": 89,
+        "ok": true,
+        "wall_s": 88.0,
+        "tokens": 7830,
+        "gen_tps": 89.2
+      },
+      {
+        "q": "A path goes from (0,0) to (6,6) using on",
+        "answer": 132,
+        "gold": 132,
+        "ok": true,
+        "wall_s": 101.7,
+        "tokens": 9010,
+        "gen_tps": 88.7
+      },
+      {
+        "q": "What is the smallest positive integer n ",
+        "answer": 25,
+        "gold": 25,
+        "ok": true,
+        "wall_s": 124.9,
+        "tokens": 11028,
+        "gen_tps": 88.4
+      },
+      {
+        "q": "Three people check into a motel room tha",
+        "answer": 27,
+        "gold": 27,
+        "ok": true,
+        "wall_s": 54.7,
+        "tokens": 4922,
+        "gen_tps": 90.4
+      }
+    ]
+  }
+}

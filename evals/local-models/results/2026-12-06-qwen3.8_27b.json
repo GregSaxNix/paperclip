@@ -1,0 +1,206 @@
+{
+  "model": "qwen3.8:27b",
+  "num_ctx": 32768,
+  "memory": {
+    "cold_load_s": 20.6,
+    "size_gb": 17.2,
+    "size_vram_gb": 17.2,
+    "gpu_share_pct": 100,
+    "vram_delta_mib": 20057
+  },
+  "tasks": {
+    "extract_json": {
+      "content": "{\n  \"job_title\": \"Senior Payroll Officer\",\n  \"location_town\": \"Toowoomba\",\n  \"state\": \"QLD\",\n  \"employment_type\": \"permanent_full_time\",\n  \"salary_min\": 92000,\n  \"salary_max\": 98000,\n  \"payroll_system\": \"Micropay\",\n  \"min_years_experience\": 5,\n  \"award_named\": \"SCHADS\",\n  \"office_days_per_week\": 3,\n  \"closing_date_iso\": \"2026-12-19\"\n}",
+      "thinking_chars": 0,
+      "eval_count": 139,
+      "gen_tps": 92.3,
+      "prompt_tokens": 213,
+      "prompt_tps": 268.1,
+      "load_s": 0.0,
+      "wall_s": 2.4,
+      "score": 1.0,
+      "detail": {
+        "job_title": "Senior Payroll Officer",
+        "location_town": "Toowoomba",
+        "state": "QLD",
+        "employment_type": "permanent_full_time",
+        "salary_min": 92000,
+        "salary_max": 98000,
+        "payroll_system": "Micropay",
+        "min_years_experience": 5,
+        "award_named": "SCHADS",
+        "office_days_per_week": 3,
+        "closing_date_iso": "2026-12-19"
+      }
+    },
+    "classify": {
+      "content": "{\n  \"labels\": [\n    {\"n\": 1, \"category\": \"ai_and_tech\"},\n    {\"n\": 2, \"category\": \"personal_finance\"},\n    {\"n\": 3, \"category\": \"travel\"},\n    {\"n\": 4, \"category\": \"home_and_diy\"},\n    {\"n\": 5, \"category\": \"health_and_fitness\"},\n    {\"n\": 6, \"category\": \"cooking\"},\n    {\"n\": 7, \"category\": \"personal_finance\"},\n    {\"n\": 8, \"category\": \"music\"},\n    {\"n\": 9, \"category\": \"news_and_politics\"},\n    {\"n\": 10, \"category\": \"travel\"},\n    {\"n\": 11, \"category\": \"ai_and_tech\"},\n    {\"n\": 12, \"category\": \"home_and_diy\"}\n  ]\n}",
+      "thinking_chars": 0,
+      "eval_count": 206,
+      "gen_tps": 141.3,
+      "prompt_tokens": 264,
+      "prompt_tps": 1092.6,
+      "load_s": 0.0,
+      "wall_s": 1.8,
+      "score": 1.0,
+      "detail": {
+        "1": "ai_and_tech",
+        "2": "personal_finance",
+        "3": "travel",
+        "4": "home_and_diy",
+        "5": "health_and_fitness",
+        "6": "cooking",
+        "7": "personal_finance",
+        "8": "music",
+        "9": "news_and_politics",
+        "10": "travel",
+        "11": "ai_and_tech",
+        "12": "home_and_diy"
+      }
+    },
+    "summarise": {
+      "content": "*   Planted 4,200 native seedlings, exceeding the target by 600, but twelve-week survival is estimated at 78 per cent, down from 85 per cent due to a dry August.\n*   Council offered an $18,500 grant for drip irrigation, requiring acceptance by 31 January 2027 and a $4,000 matching contribution.\n*   Treasurer reported a balance of $6,250, making the match affordable but limiting funds for autumn planting.\n*   To address shortcutting, the committee voted to accept the grant and defer the second access path until costs are estimated.\n*   The committee also decided to ask the local surf club to help promote staying on marked tracks.",
+      "thinking_chars": 0,
+      "eval_count": 164,
+      "gen_tps": 116.7,
+      "prompt_tokens": 315,
+      "prompt_tps": 1044.3,
+      "load_s": 0.0,
+      "wall_s": 1.8,
+      "score": 1.0,
+      "detail": {
+        "facts": 7,
+        "words": 105,
+        "text": "*   Planted 4,200 native seedlings, exceeding the target by 600, but twelve-week survival is estimated at 78 per cent, down from 85 per cent due to a dry August.\n*   Council offered an $18,500 grant for drip irrigation, requiring acceptance by 31 January 2027 and a $4,000 matching contribution.\n*   Treasurer reported a balance of $6,250, making the match affordable but limiting funds for autumn planting.\n*   To address shortcutting, the committee voted to accept the grant and defer the second access path until costs are estimated.\n*   The committee also decided to ask the local surf club to help promote staying on marked tracks."
+      }
+    },
+    "code": {
+      "content": "```python\nfrom datetime import datetime, timedelta\n\n\ndef business_days_between(start: str, end: str) -> int:\n    fmt = \"%d %B %Y\"\n    start_date = datetime.strptime(start, fmt)\n    end_date = datetime.strptime(end, fmt)\n\n    if end_date <= start_date:\n        return 0\n\n    count = 0\n    current = start_date\n    while current < end_date:\n        if current.weekday() < 5:\n            count += 1\n        current += timedelta(days=1)\n\n    return count\n```",
+      "thinking_chars": 1702,
+      "eval_count": 608,
+      "gen_tps": 130.9,
+      "prompt_tokens": 133,
+      "prompt_tps": 713.9,
+      "load_s": 0.0,
+      "wall_s": 4.9,
+      "score": 1.0,
+      "detail": {
+        "error": "",
+        "code": "from datetime import datetime, timedelta\n\n\ndef business_days_between(start: str, end: str) -> int:\n    fmt = \"%d %B %Y\"\n    start_date = datetime.strptime(start, fmt)\n    end_date = datetime.strptime(end, fmt)\n\n    if end_date <= start_date:\n        return 0\n\n    count = 0\n    current = start_date\n    while current < end_date:\n        if current.weekday() < 5:\n            count += 1\n        current += timedelta(days=1)\n\n    return count\n"
+      }
+    },
+    "code_hard": {
+      "content": "```python\nimport re\n\ndef free_minutes(busy: list[str]) -> int:\n    START = 8 * 60   # 480\n    END = 18 * 60    # 1080\n\n    def parse_time(h: str, m: str, ap: str) -> int:\n        h = int(h)\n        m = int(m) if m else 0\n        ap = ap.lower()\n        if ap == 'a':\n            if h == 12:\n                h = 0\n        else:\n            if h != 12:\n                h += 12\n        return h * 60 + m\n\n    time_pattern = re.compile(r'(\\d{1,2})(?::(\\d{2}))?\\s*([apAP])m')\n\n    intervals = []\n    for period in busy:\n        matches = time_pattern.findall(period)\n        if len(matches) < 2:\n            continue\n        h1, m1, ap1 = matches[0]\n        h2, m2, ap2 = matches[1]\n        start = parse_time(h1, m1, ap1)\n        end = parse_time(h2, m2, ap2)\n        start = max(start, START)\n        end = min(end, END)\n        if start < end:\n            intervals.append((start, end))\n\n    if not intervals:\n        return END - START\n\n    intervals.sort()\n    merged = [list(intervals[0])]\n    for s, e in intervals[1:]:\n        if s <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], e)\n        else:\n            merged.append([s, e])\n\n    covered = sum(e - s for s, e in merged)\n    return (END - START) - covered\n```",
+      "thinking_chars": 5048,
+      "eval_count": 2338,
+      "gen_tps": 125.3,
+      "prompt_tokens": 195,
+      "prompt_tps": 989.1,
+      "load_s": 0.0,
+      "wall_s": 18.9,
+      "score": 0.0,
+      "detail": {
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpc2va1r81\\t.py\", line 53, in <module>\n    assert free_minutes([\"7am-9am\", \"5PM-7PM\"]) == 480\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "code": "import re\n\ndef free_minutes(busy: list[str]) -> int:\n    START = 8 * 60   # 480\n    END = 18 * 60    # 1080\n\n    def parse_time(h: str, m: str, ap: str) -> int:\n        h = int(h)\n        m = int(m) if m else 0\n        ap = ap.lower()\n        if ap == 'a':\n            if h == 12:\n                h = 0\n        else:\n            if h != 12:\n                h += 12\n        return h * 60 + m\n\n    time_pattern = re.compile(r'(\\d{1,2})(?::(\\d{2}))?\\s*([apAP])m')\n\n    intervals = []\n    for period in busy:\n        matches = time_pattern.findall(period)\n        if len(matches) < 2:\n            continue\n        h1, m1, ap1 = matches[0]\n        h2, m2, ap2 = matches[1]\n        start = parse_time(h1, m1, ap1)\n        end = parse_time(h2, m2, ap2)\n        start = max(start, START)\n        end = min(end, END)\n        if start < end:\n            intervals.append((start, end))\n\n    if not intervals:\n        return END - START\n\n    intervals.sort()\n    merged = [list(intervals[0])]\n    for s, e in intervals[1:]:\n        if s <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], e)\n        else:\n            merged.append([s, e])\n\n    covered = sum(e - s for s, e in merged)\n    return (END - START) - covered\n"
+      }
+    },
+    "reasoning": {
+      "gen_tps": 112.0,
+      "prompt_tps": 565.7,
+      "wall_s": 7.6,
+      "eval_count": 7075,
+      "thinking_chars": 11880,
+      "load_s": 0.0,
+      "prompt_tokens": 87,
+      "content": "",
+      "score": 1.0,
+      "detail": [
+        {
+          "answer": 48,
+          "gold": 48,
+          "ok": true,
+          "eval_count": 224
+        },
+        {
+          "answer": 6578,
+          "gold": 6578,
+          "ok": true,
+          "eval_count": 227
+        },
+        {
+          "answer": 12,
+          "gold": 12,
+          "ok": true,
+          "eval_count": 232
+        },
+        {
+          "answer": 845,
+          "gold": 845,
+          "ok": true,
+          "eval_count": 225
+        },
+        {
+          "answer": 23574,
+          "gold": 23574,
+          "ok": true,
+          "eval_count": 5357
+        },
+        {
+          "answer": 210,
+          "gold": 210,
+          "ok": true,
+          "eval_count": 521
+        },
+        {
+          "answer": 74,
+          "gold": 74,
+          "ok": true,
+          "eval_count": 164
+        },
+        {
+          "answer": 130,
+          "gold": 130,
+          "ok": true,
+          "eval_count": 125
+        }
+      ]
+    },
+    "long_context_16k": {
+      "content": "1998",
+      "thinking_chars": 0,
+      "eval_count": 5,
+      "gen_tps": 112.5,
+      "prompt_tokens": 23435,
+      "prompt_tps": 337.0,
+      "load_s": 0.0,
+      "wall_s": 69.7,
+      "score": 1.0,
+      "detail": "1998"
+    },
+    "email_writing": {
+      "content": "Subject: Finance Manager role update\n\nHi Priya,\n\nI hope you are well.\n\nI am writing to confirm that we will send the shortlist for the Finance Manager role on 15 December 2026. Please note that this list has been carefully prioritised based on candidate experience to ensure the best fit for your team.\n\nCould you please hold 18 December 2026 in your diary for interviews? This will allow us to proceed with candidates efficiently and keep the process moving forward as planned.\n\nThank you for your patience as we finalise these details. Let me know if you have any questions.\n\nKind regards,\n\nGreg",
+      "thinking_chars": 0,
+      "eval_count": 137,
+      "gen_tps": 102.5,
+      "prompt_tokens": 138,
+      "prompt_tps": 695.9,
+      "load_s": 0.0,
+      "wall_s": 2.0,
+      "score": 1.0,
+      "detail": {
+        "checks": {
+          "under_120_words": true,
+          "no_em_dash": true,
+          "date_15": true,
+          "date_18": true,
+          "aus_spelling": true,
+          "signed_greg": true,
+          "no_us_date": true
+        },
+        "text": "Subject: Finance Manager role update\n\nHi Priya,\n\nI hope you are well.\n\nI am writing to confirm that we will send the shortlist for the Finance Manager role on 15 December 2026. Please note that this list has been carefully prioritised based on candidate experience to ensure the best fit for your team.\n\nCould you please hold 18 December 2026 in your diary for interviews? This will allow us to proceed with candidates efficiently and keep the process moving forward as planned.\n\nThank you for your patience as we finalise these details. Let me know if you have any questions.\n\nKind regards,\n\nGreg"
+      }
+    }
+  },
+  "ollama_version": "0.40.19",
+  "run_at": "2026-12-06T16:19+10:00"
+}

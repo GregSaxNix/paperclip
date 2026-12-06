@@ -1,0 +1,170 @@
+{
+  "qwen4:35b-a3b-q4_K_M": {
+    "code": [
+      {
+        "pass": true,
+        "wall_s": 33.4,
+        "gen_tps": 81.9,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 24.4,
+        "gen_tps": 85.6,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 18.4,
+        "gen_tps": 92.5,
+        "error": ""
+      }
+    ],
+    "code_hard": [
+      {
+        "pass": true,
+        "wall_s": 22.8,
+        "gen_tps": 86.2,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 21.2,
+        "gen_tps": 90.6,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 40.9,
+        "gen_tps": 90.4,
+        "error": ""
+      }
+    ]
+  },
+  "qwen3.8:27b": {
+    "code": [
+      {
+        "pass": true,
+        "wall_s": 22.5,
+        "gen_tps": 123.6,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 12.3,
+        "gen_tps": 123.3,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 4.8,
+        "gen_tps": 131.7,
+        "error": ""
+      }
+    ],
+    "code_hard": [
+      {
+        "pass": true,
+        "wall_s": 13.7,
+        "gen_tps": 126.6,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 15.2,
+        "gen_tps": 125.3,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 21.8,
+        "gen_tps": 132.6,
+        "error": ""
+      }
+    ]
+  },
+  "gemma4:26b": {
+    "code": [
+      {
+        "pass": true,
+        "wall_s": 47.1,
+        "gen_tps": 209.9,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 8.4,
+        "gen_tps": 254.3,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 6.2,
+        "gen_tps": 262.8,
+        "error": ""
+      }
+    ],
+    "code_hard": [
+      {
+        "pass": true,
+        "wall_s": 22.3,
+        "gen_tps": 262.4,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 21.7,
+        "gen_tps": 264.2,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 31.5,
+        "gen_tps": 265.5,
+        "error": ""
+      }
+    ]
+  },
+  "gemma4:12b": {
+    "code": [
+      {
+        "pass": true,
+        "wall_s": 34.0,
+        "gen_tps": 92.8,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 35.3,
+        "gen_tps": 92.1,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 35.5,
+        "gen_tps": 92.0,
+        "error": ""
+      }
+    ],
+    "code_hard": [
+      {
+        "pass": true,
+        "wall_s": 139.8,
+        "gen_tps": 88.2,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 169.9,
+        "gen_tps": 87.8,
+        "error": ""
+      },
+      {
+        "pass": true,
+        "wall_s": 129.3,
+        "gen_tps": 88.3,
+        "error": ""
+      }
+    ]
+  }
+}

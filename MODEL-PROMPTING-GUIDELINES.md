@@ -1661,6 +1661,62 @@ result = json.loads(response.choices[0].message.content)
 
 ---
 
+## Alibaba — Qwen4-35B-A3B (local via Ollama)
+
+**Provider docs URL:** https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (model card, which repeats Qwen's own usage notes) + https://ollama.com/library/qwen4 + https://docs.ollama.com/capabilities/structured-outputs
+**Date captured:** 2026-12-07
+**Applies to model IDs:** `qwen4:35b-a3b-ud-q3_k_xl` (Unsloth 3-bit, imported by hand) and `qwen4:35b-a3b-q4_K_M` (Ollama library). Trial only, not assigned to any agent. Test results: [doc/plans/2026-12-07-qwen4-local-model-test.md](doc/plans/2026-12-07-qwen4-local-model-test.md).
+
+### 1. Prompt structure recommendations
+
+Use a real system message for the role and rules, and put pasted material in its own section. Ollama's `RENDERER qwen4` applies the chat template, so never write control tokens. Our test used Model Studio's general advice (rare separators such as `###`) and it worked for extraction, classification, summaries, code and maths (local check, 6 December 2026).
+
+### 2. JSON output mechanism
+
+Ollama's `format` parameter with a full JSON Schema, as for Gemma. Valid JSON every time in our test, with thinking on and off (local check). Also ask for JSON in the prompt.
+
+### 3. Delimiter preferences
+
+`###` sections worked (local check). The model card gives no preference.
+
+### 4. Classification task framing
+
+Labels as a schema `enum`, temperature 0, thinking off: 12 of 12 correct in our test.
+
+### 5. Temperature default & quirks
+
+- Ollama's build sets `temperature 1`, `top_k 20`, `top_p 0.95`, `min_p 0`, `presence_penalty 0`, `repeat_penalty 1` and `draft_num_predict 4` (built-in multi-token prediction). Copy these into any hand-made Modelfile, with `RENDERER qwen4` and `PARSER qwen4`; without them the import gets a bare `{{ .Prompt }}` template.
+- Hybrid thinking, on by default. Use Ollama's `think` field: `false` for simple calls. With thinking on it reasons briefly: 16 hard maths answers took 45 seconds on the 3-bit build, against 288 seconds for gemma4:26b.
+- The model card says `presence_penalty` between 0 and 2 can reduce endless repetition, at some risk of language mixing.
+
+### 6. Worked example
+
+```python
+import ollama
+client = ollama.Client(host="http://127.0.0.1:11434")  # OLLAMA_HOST is 0.0.0.0 on this PC
+schema = {"type": "object", "properties": {"category": {"type": "string",
+          "enum": ["ai_and_tech", "personal_finance", "travel", "cooking"]}}, "required": ["category"]}
+resp = client.chat(
+    model="qwen4:35b-a3b-ud-q3_k_xl",
+    messages=[
+        {"role": "system", "content": "You sort YouTube video titles into one category. Return JSON."},
+        {"role": "user", "content": "### Title\nSalary sacrificing into super: is it worth it?\n###"},
+    ],
+    think=False,
+    format=schema,
+    options={"temperature": 0, "num_ctx": 32768},
+)
+print(resp["message"]["content"])
+```
+
+### 7. Known anti-patterns
+
+- **Don't** `ollama pull hf.co/unsloth/Qwen4-35B-A3B-GGUF:<quant>`: Ollama refuses split files. Use `ollama create` with `FROM` set to the folder holding both parts.
+- **Don't** use the 36 GB Q4 build on the 4090 when the 3-bit build will do: it spills into main memory and loads in about 100 seconds.
+- **Don't** load it beside another large model; it needs about 21 GB of the card.
+
+---
+
 ## Alibaba — Qwen3.8-Max / Qwen3.7-Plus / Qwen3.8-Flash
 
 **Provider docs URL:** https://www.alibabacloud.com/help/en/model-studio/prompt-engineering-guide + https://www.alibabacloud.com/help/en/model-studio/qwen-structured-output + https://www.alibabacloud.com/help/en/model-studio/deep-thinking

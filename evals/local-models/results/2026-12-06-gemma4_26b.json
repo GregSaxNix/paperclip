@@ -1,0 +1,206 @@
+{
+  "model": "gemma4:26b",
+  "num_ctx": 32768,
+  "memory": {
+    "cold_load_s": 22.2,
+    "size_gb": 1.4,
+    "size_vram_gb": 1.4,
+    "gpu_share_pct": 100,
+    "vram_delta_mib": 20412
+  },
+  "tasks": {
+    "extract_json": {
+      "content": "{\n  \"job_title\": \"Senior Payroll Officer\",\n  \"location_town\": \"Toowoomba\",\n  \"state\": \"QLD\",\n  \"employment_type\": \"permanent_full_time\",\n  \"salary_min\": 92000,\n  \"salary_max\": 98000,\n  \"payroll_system\": \"Micropay\",\n  \"min_years_experience\": 5,\n  \"award_named\": \"SCHADS award\",\n  \"office_days_per_week\": 3,\n  \"closing_date_iso\": \"2026-12-19\"\n}",
+      "thinking_chars": 0,
+      "eval_count": 154,
+      "gen_tps": 145.2,
+      "prompt_tokens": 232,
+      "prompt_tps": 963.4,
+      "load_s": 0.0,
+      "wall_s": 1.3,
+      "score": 1.0,
+      "detail": {
+        "job_title": "Senior Payroll Officer",
+        "location_town": "Toowoomba",
+        "state": "QLD",
+        "employment_type": "permanent_full_time",
+        "salary_min": 92000,
+        "salary_max": 98000,
+        "payroll_system": "Micropay",
+        "min_years_experience": 5,
+        "award_named": "SCHADS award",
+        "office_days_per_week": 3,
+        "closing_date_iso": "2026-12-19"
+      }
+    },
+    "classify": {
+      "content": "{\n  \"labels\": [\n    {\n      \"n\": 1,\n      \"category\": \"ai_and_tech\"\n    },\n    {\n      \"n\": 2,\n      \"category\": \"personal_finance\"\n    },\n    {\n      \"n\": 3,\n      \"category\": \"travel\"\n    },\n    {\n      \"n\": 4,\n      \"category\": \"home_and_diy\"\n    },\n    {\n      \"n\": 5,\n      \"category\": \"health_and_fitness\"\n    },\n    {\n      \"n\": 6,\n      \"category\": \"cooking\"\n    },\n    {\n      \"n\": 7,\n      \"category\": \"personal_finance\"\n    },\n    {\n      \"n\": 8,\n      \"category\": \"music\"\n    },\n    {\n      \"n\": 9,\n      \"category\": \"news_and_politics\"\n    },\n    {\n      \"n\": 10,\n      \"category\": \"travel\"\n    },\n    {\n      \"n\": 11,\n      \"category\": \"ai_and_tech\"\n    },\n    {\n      \"n\": 12,\n      \"category\": \"home_and_diy\"\n    }\n  ]\n}",
+      "thinking_chars": 0,
+      "eval_count": 308,
+      "gen_tps": 292.5,
+      "prompt_tokens": 273,
+      "prompt_tps": 2912.3,
+      "load_s": 0.0,
+      "wall_s": 1.2,
+      "score": 1.0,
+      "detail": {
+        "1": "ai_and_tech",
+        "2": "personal_finance",
+        "3": "travel",
+        "4": "home_and_diy",
+        "5": "health_and_fitness",
+        "6": "cooking",
+        "7": "personal_finance",
+        "8": "music",
+        "9": "news_and_politics",
+        "10": "travel",
+        "11": "ai_and_tech",
+        "12": "home_and_diy"
+      }
+    },
+    "summarise": {
+      "content": "Here is the summary of the Kirra Coastal Care Committee meeting:\n\n*   **Planting Update:** 4,200 native seedlings were planted, exceeding the target by 600. The 78 per cent survival rate is lower than last year\u2019s 85 per cent due to a dry August.\n*   **Grant Approval:** The committee voted to accept an $18,500 council grant for drip irrigation by 31 January 2027.\n*   **Funding:** A $4,000 matching contribution is required. With a $6,250 balance, this is affordable but will limit funds for autumn planting.\n*   **Dune Protection:** To prevent people cutting through fences, the committee will install two new signs and ask the local surf club to promote staying on tracks.\n*   **Access:** A second path is deferred pending a cost estimate.",
+      "thinking_chars": 0,
+      "eval_count": 193,
+      "gen_tps": 250.1,
+      "prompt_tokens": 320,
+      "prompt_tps": 4148.4,
+      "load_s": 0.0,
+      "wall_s": 0.9,
+      "score": 0.8,
+      "detail": {
+        "facts": 7,
+        "words": 122,
+        "text": "Here is the summary of the Kirra Coastal Care Committee meeting:\n\n*   **Planting Update:** 4,200 native seedlings were planted, exceeding the target by 600. The 78 per cent survival rate is lower than last year\u2019s 85 per cent due to a dry August.\n*   **Grant Approval:** The committee voted to accept an $18,500 council grant for drip irrigation by 31 January 2027.\n*   **Funding:** A $4,000 matching contribution is required. With a $6,250 balance, this is affordable but will limit funds for autumn planting.\n*   **Dune Protection:** To prevent people cutting through fences, the committee will install two new signs and ask the local surf club to promote staying on tracks.\n*   **Access:** A second path is deferred pending a cost estimate."
+      }
+    },
+    "code": {
+      "content": "```python\nfrom datetime import datetime, timedelta\n\ndef business_days_between(start: str, end: str) -> int:\n    date_format = \"%d %B %Y\"\n    start_dt = datetime.strptime(start, date_format)\n    end_dt = datetime.strptime(end, date_format)\n\n    if end_dt <= start_dt:\n        return 0\n\n    count = 0\n    current_dt = start_dt\n    while current_dt < end_dt:\n        if current_dt.weekday() < 5:\n            count += 1\n        current_dt += timedelta(days=1)\n\n    return count\n```",
+      "thinking_chars": 3085,
+      "eval_count": 1213,
+      "gen_tps": 272.9,
+      "prompt_tokens": 139,
+      "prompt_tps": 2727.3,
+      "load_s": 0.0,
+      "wall_s": 4.5,
+      "score": 1.0,
+      "detail": {
+        "error": "",
+        "code": "from datetime import datetime, timedelta\n\ndef business_days_between(start: str, end: str) -> int:\n    date_format = \"%d %B %Y\"\n    start_dt = datetime.strptime(start, date_format)\n    end_dt = datetime.strptime(end, date_format)\n\n    if end_dt <= start_dt:\n        return 0\n\n    count = 0\n    current_dt = start_dt\n    while current_dt < end_dt:\n        if current_dt.weekday() < 5:\n            count += 1\n        current_dt += timedelta(days=1)\n\n    return count\n"
+      }
+    },
+    "code_hard": {
+      "content": "```python\ndef free_minutes(busy: list[str]) -> int:\n    def parse_time(t_str: str) -> int:\n        t_str = t_str.strip().lower()\n        if 'am' in t_str:\n            suffix = 'am'\n            t_str = t_str.replace('am', '')\n        elif 'pm' in t_str:\n            suffix = 'pm'\n            t_str = t_str.replace('pm', '')\n        else:\n            return -1\n        \n        if ':' in t_str:\n            h_part, m_part = t_str.split(':')\n            h = int(h_part)\n            m = int(m_part)\n        else:\n            h = int(t_str)\n            m = 0\n            \n        if suffix == 'am':\n            if h == 12:\n                h = 0\n        else:  # pm\n            if h != 12:\n                h += 12\n        return h * 60 + m\n\n    intervals = []\n    for period in busy:\n        parts = period.split('-')\n        if len(parts) != 2:\n            continue\n        \n        s = parse_time(parts[0])\n        e = parse_time(parts[1])\n        \n        if s == -1 or e == -1:\n            continue\n            \n        if s > e:\n            # Handle intervals wrapping around midnight\n            intervals.append((s, 1440))\n            intervals.append((0, e))\n        else:\n            intervals.append((s, e))\n            \n    # Window: 8:00am (480) to 6:00pm (1080)\n    limit_start = 480\n    limit_end = 1080\n    \n    clipped = []\n    for s, e in intervals:\n        cs = max(s, limit_start)\n        ce = min(e, limit_end)\n        if cs < ce:\n            clipped.append((cs, ce))\n            \n    if not clipped:\n        return limit_end - limit_start\n        \n    clipped.sort()\n    \n    merged = []\n    for cs, ce in clipped:\n        if not merged or cs > merged[-1][1]:\n            merged.append([cs, ce])\n        else:\n            merged[-1][1] = max(merged[-1][1], ce)\n            \n    busy_duration = sum(e - s for s, e in merged)\n    return (limit_end - limit_start) - busy_duration\n```",
+      "thinking_chars": 16151,
+      "eval_count": 7088,
+      "gen_tps": 262.9,
+      "prompt_tokens": 200,
+      "prompt_tps": 3162.0,
+      "load_s": 0.0,
+      "wall_s": 27.1,
+      "score": 1.0,
+      "detail": {
+        "error": "",
+        "code": "def free_minutes(busy: list[str]) -> int:\n    def parse_time(t_str: str) -> int:\n        t_str = t_str.strip().lower()\n        if 'am' in t_str:\n            suffix = 'am'\n            t_str = t_str.replace('am', '')\n        elif 'pm' in t_str:\n            suffix = 'pm'\n            t_str = t_str.replace('pm', '')\n        else:\n            return -1\n        \n        if ':' in t_str:\n            h_part, m_part = t_str.split(':')\n            h = int(h_part)\n            m = int(m_part)\n        else:\n            h = int(t_str)\n            m = 0\n            \n        if suffix == 'am':\n            if h == 12:\n                h = 0\n        else:  # pm\n            if h != 12:\n                h += 12\n        return h * 60 + m\n\n    intervals = []\n    for period in busy:\n        parts = period.split('-')\n        if len(parts) != 2:\n            continue\n        \n        s = parse_time(parts[0])\n        e = parse_time(parts[1])\n        \n        if s == -1 or e == -1:\n            continue\n            \n        if s > e:\n            # Handle intervals wrapping around midnight\n            intervals.append((s, 1440))\n            intervals.append((0, e))\n        else:\n            intervals.append((s, e))\n            \n    # Window: 8:00am (480) to 6:00pm (1080)\n    limit_start = 480\n    limit_end = 1080\n    \n    clipped = []\n    for s, e in intervals:\n        cs = max(s, limit_start)\n        ce = min(e, limit_end)\n        if cs < ce:\n            clipped.append((cs, ce))\n            \n    if not clipped:\n        return limit_end - limit_start\n        \n    clipped.sort()\n    \n    merged = []\n    for cs, ce in clipped:\n        if not merged or cs > merged[-1][1]:\n            merged.append([cs, ce])\n        else:\n            merged[-1][1] = max(merged[-1][1], ce)\n            \n    busy_duration = sum(e - s for s, e in merged)\n    return (limit_end - limit_start) - busy_duration\n"
+      }
+    },
+    "reasoning": {
+      "gen_tps": 281.2,
+      "prompt_tps": 2170.9,
+      "wall_s": 8.2,
+      "eval_count": 17934,
+      "thinking_chars": 35473,
+      "load_s": 0.0,
+      "prompt_tokens": 94,
+      "content": "",
+      "score": 1.0,
+      "detail": [
+        {
+          "answer": 48,
+          "gold": 48,
+          "ok": true,
+          "eval_count": 927
+        },
+        {
+          "answer": 6578,
+          "gold": 6578,
+          "ok": true,
+          "eval_count": 2030
+        },
+        {
+          "answer": 12,
+          "gold": 12,
+          "ok": true,
+          "eval_count": 410
+        },
+        {
+          "answer": 845,
+          "gold": 845,
+          "ok": true,
+          "eval_count": 1129
+        },
+        {
+          "answer": 23574,
+          "gold": 23574,
+          "ok": true,
+          "eval_count": 7007
+        },
+        {
+          "answer": 210,
+          "gold": 210,
+          "ok": true,
+          "eval_count": 4271
+        },
+        {
+          "answer": 74,
+          "gold": 74,
+          "ok": true,
+          "eval_count": 812
+        },
+        {
+          "answer": 130,
+          "gold": 130,
+          "ok": true,
+          "eval_count": 1348
+        }
+      ]
+    },
+    "long_context_16k": {
+      "content": "1998",
+      "thinking_chars": 0,
+      "eval_count": 5,
+      "gen_tps": 251.4,
+      "prompt_tokens": 23441,
+      "prompt_tps": 9745.9,
+      "load_s": 0.0,
+      "wall_s": 2.6,
+      "score": 1.0,
+      "detail": "1998"
+    },
+    "email_writing": {
+      "content": "Subject: Update: Finance Manager shortlist\n\nHi Priya,\n\nI hope you are having a good week.\n\nI am writing to confirm that I will send through the shortlist for your Finance Manager role on 15 December 2026. Please note that I have prioritised the candidates based on their specific industry experience to ensure the best fit for your team.\n\nCould you please hold 18 December 2026 in your diary for interviews? Once you have reviewed the profiles, we can finalise the specific times that work for you.\n\nI look forward to hearing your thoughts on the candidates.\n\nKind regards,\n\nGreg",
+      "thinking_chars": 0,
+      "eval_count": 132,
+      "gen_tps": 253.6,
+      "prompt_tokens": 136,
+      "prompt_tps": 2675.0,
+      "load_s": 0.0,
+      "wall_s": 0.7,
+      "score": 1.0,
+      "detail": {
+        "checks": {
+          "under_120_words": true,
+          "no_em_dash": true,
+          "date_15": true,
+          "date_18": true,
+          "aus_spelling": true,
+          "signed_greg": true,
+          "no_us_date": true
+        },
+        "text": "Subject: Update: Finance Manager shortlist\n\nHi Priya,\n\nI hope you are having a good week.\n\nI am writing to confirm that I will send through the shortlist for your Finance Manager role on 15 December 2026. Please note that I have prioritised the candidates based on their specific industry experience to ensure the best fit for your team.\n\nCould you please hold 18 December 2026 in your diary for interviews? Once you have reviewed the profiles, we can finalise the specific times that work for you.\n\nI look forward to hearing your thoughts on the candidates.\n\nKind regards,\n\nGreg"
+      }
+    }
+  },
+  "ollama_version": "0.40.19",
+  "run_at": "2026-12-06T16:21+10:00"
+}
