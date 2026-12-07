@@ -17,8 +17,8 @@
 | Provider | Model versions | Section | Status |
 |----------|----------------|---------|--------|
 | Anthropic | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (legacy notes for 4.6 / 4.5) | [§ Anthropic Claude](#anthropic--claude-opus-55--sonnet-55--haiku-55--fable-52) | Filled 2026-11-10 |
-| Google | Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite | [§ Google Gemini 4 / 3.8 / 3.6](#google--gemini-4-argon--38-flash--36-flash--35-flash-lite) | Filled 2026-11-10 |
-| Google | Gemini 4 Carbon, Gemini 4 Hydrogen | [§ Google Gemini 4 Carbon / Hydrogen](#google--gemini-4-carbon--gemini-4-hydrogen) | Filled 2026-11-16 |
+| Google | Gemini 4 Argon (deprecated; routes to Carbon from 15 December 2026), 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite | [§ Google Gemini 4 / 3.8 / 3.6](#google--gemini-4-argon--38-flash--36-flash--35-flash-lite) | Filled 2026-11-10; Argon note 2026-12-07 |
+| Google | Gemini 4 Carbon, Gemini 4 Hydrogen | [§ Google Gemini 4 Carbon / Hydrogen](#google--gemini-4-carbon--gemini-4-hydrogen) | Filled 2026-11-16; notes 2026-12-07 |
 | Google | Gemini 4 Neon | [§ Google Gemini 4 Neon](#google--gemini-4-neon) | Filled 2026-11-23 |
 | Google | Gemini Decision 1 (Decisions API: yes/no, choice, score) | [§ Google Gemini Decision 1](#google--gemini-decision-1-decisions-api) | Filled 2026-11-16 |
 | Google | Gemini 3.5 Flash (now routes to 3.6), 3.1 Flash-Lite, 3.1 Pro (preview) | [§ Google Gemini 3.x](#google--gemini-35-flash--31-flash-lite--31-pro-preview) | Refreshed 2026-11-23 |
@@ -26,14 +26,17 @@
 | Google | Gemma 4 12B / 26B (local via Ollama) | [§ Google Gemma 4](#google--gemma-4-12b--26b-local-via-ollama) | Refreshed 2026-11-30 |
 | DeepSeek | V4.1 Flash (`deepseek-flash`), V4 Pro | [§ DeepSeek](#deepseek--v41-flash--v4-pro) | Filled 2026-11-10 |
 | Moonshot | Kimi K3.1 Pro, K3 (K2 series retiring) | [§ Kimi](#moonshot--kimi-k31-pro--k3) | Filled 2026-11-10 |
-| xAI | Grok 4.7, 4.6, 4.5, 4.3 (Build 0.1 ended 19 November 2026) | [§ xAI Grok](#xai--grok-47--46--45--43--build-01) | Filled 2026-11-10; status note 2026-11-23 |
+| xAI | Grok 4.7, 4.6, 4.5, 4.3 (Build 0.1 ended 19 November 2026) | [§ xAI Grok](#xai--grok-47--46--45--43--build-01) | Filled 2026-11-10; status note 2026-11-23; links moved to docs.grok.com 2026-12-07 |
 | OpenAI | GPT-6.2 Astra, GPT-6.2 Sol (API and Codex) | [§ OpenAI GPT-6.2](#openai--gpt-62-astra--gpt-62-sol) | Filled 2026-11-23; Codex added 2026-11-30 |
 | OpenAI | GPT-6 Astra, 6.1 Sol, 6.1 Terra, 6 Luna (API and Codex) | [§ OpenAI](#openai--gpt-6-astra--61-sol--61-terra--6-luna-api-and-codex) | Filled 2026-11-10 |
-| Mistral | Large 4, Small 4, Ministral 3, Codestral | [§ Mistral](#mistral--large-4--small-4--ministral-3--codestral) | Filled 2026-11-10 |
+| Mistral | Large 4, Small 4, Ministral 3, Codestral (retires 31 December 2026) | [§ Mistral](#mistral--large-4--small-4--ministral-3--codestral) | Filled 2026-11-10; status note 2026-12-07 |
 | Alibaba | Qwen4-Max | [§ Qwen4-Max](#alibaba--qwen4-max) | Filled 2026-11-23; status notes 2026-11-30 |
+| Alibaba | Qwen4-35B-A3B (local, tested and not kept; on the API since 4 December 2026) | [§ Qwen4-35B-A3B](#alibaba--qwen4-35b-a3b-local-via-ollama) | Filled 2026-12-07; API note 2026-12-07 |
 | Alibaba | Qwen3.8-Max, Qwen3.7-Plus, Qwen3.8-Flash (note on Qwen4-Max-Preview) | [§ Qwen](#alibaba--qwen38-max--qwen37-plus--qwen38-flash) | Filled 2026-11-10; preview note 2026-11-30 |
 | Alibaba | Decision Model (yes/no, choice, score) | [§ Decision Model](#alibaba--decision-model-decision-model) | Filled 2026-11-30 |
+| Zhipu AI | GLM-5.4 | [§ GLM-5.4](#zhipu-ai--glm-54) | Filled 2026-12-07 |
 | Zhipu AI | GLM-5.3, GLM-5.3-Flash, GLM-4.7 | [§ GLM](#zhipu-ai--glm-53--glm-53-flash--glm-47) | Filled 2026-11-10 |
+| MiniMax | MiniMax-M4 | [§ MiniMax-M4](#minimax--m4) | Filled 2026-12-07 |
 | MiniMax | MiniMax-M3.1-Flash, M3 | [§ MiniMax](#minimax--m31-flash--m3) | Filled 2026-11-10 |
 ---
 
@@ -41,7 +44,7 @@
 
 **Provider docs URL:** https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices + https://platform.claude.com/docs/en/build-with-claude/structured-outputs + https://platform.claude.com/docs/en/build-with-claude/effort
 **Date captured:** 2026-11-10
-**Applies to model IDs:** `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`. Legacy notes cover `claude-opus-4-6`, `claude-sonnet-4-6` and `claude-haiku-4-5-20251001`. Do not start anything on `claude-sonnet-4-5` (retirement date 30 November 2026) or `claude-opus-4-5` (deprecated 23 November 2026, retires 22 January 2027).
+**Applies to model IDs:** `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`. Legacy notes cover `claude-opus-4-6`, `claude-sonnet-4-6` and `claude-haiku-4-5-20251001`. Do not start anything on `claude-sonnet-4-5` (retired 30 November 2026; requests now return a 404, confirmed 7 December 2026) or `claude-opus-4-5` (deprecated 23 November 2026, retires 22 January 2027).
 
 Each current model also has its own prompting page, which lists where it differs from the general guide: [Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2). Read the one for your model first.
 
@@ -187,7 +190,9 @@ result = json.loads(text)
 **Date captured:** 2026-11-10
 **Applies to model IDs:** `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`. Also `gemini-3.1-pro-preview` and `gemini-3.1-flash-lite` where noted.
 
-Google's Gemini docs moved from ai.google.dev to aistudio.google.com (old links redirect). Gemini 2.5 Pro and 2.5 Flash route to 3.8 Flash and 3.5 Flash-Lite on 1 December 2026, so prompts written for 2.5 will start running on these models whether or not the code changes.
+Google's Gemini docs moved from ai.google.dev to aistudio.google.com (old links redirect). Since 1 December 2026 Gemini 2.5 Pro and 2.5 Flash route to 3.8 Flash and 3.5 Flash-Lite, so prompts written for 2.5 now run on these models whether or not the code changes.
+
+**Status note, 7 December 2026: Gemini 4 Argon is deprecated.** Google's changelog (1 December 2026): from 15 December 2026 it can no longer be picked in AI Studio, and requests to `gemini-4-argon` route automatically to `gemini-4-carbon` at Carbon rates ($4/$20). Google says to "review `thinking_level`, `max_output_tokens`, and client timeouts" before then, because Carbon spends more thinking per turn; see [§ Gemini 4 Carbon / Hydrogen](#google--gemini-4-carbon--gemini-4-hydrogen) for Carbon's limits. For speed, the deprecations page names `gemini-4-neon` as the alternative. Do not start new work on Argon. The rules below still apply to 3.8 Flash, 3.6 Flash and 3.5 Flash-Lite.
 
 Gemini 4 Carbon and Gemini 4 Hydrogen (released 10 and 12 November 2026) have their own section, [§ Gemini 4 Carbon / Hydrogen](#google--gemini-4-carbon--gemini-4-hydrogen), which lists where they differ from this one. Gemini 4 Neon (18 November 2026) has [§ Gemini 4 Neon](#google--gemini-4-neon).
 
@@ -300,12 +305,14 @@ result = ClauseClassification.model_validate_json(response.text)
 
 The general Gemini rules in [§ Gemini 4 Argon / 3.8 Flash](#google--gemini-4-argon--38-flash--36-flash--35-flash-lite) (context first and question last, consistent few-shot examples, `response_json_schema`, enum labels) apply to both models. This section lists only what differs. Neither model is used by a Paperclip agent yet.
 
-Which one: **Carbon** is Google's strongest reasoning model (complex debugging, architecture, proofs, security audits) and spends more thinking per turn than Argon. **Argon** stays the choice "where speed matters" at the same price. **Hydrogen** is the fast, cheaper Gemini 4 for everyday coding and agent work, and the only Gemini 4 on the free tier.
+Which one: **Carbon** is Google's strongest reasoning model (complex debugging, architecture, proofs, security audits) and spends more thinking per turn than Argon. **Argon** was the choice "where speed matters" at the same price, but it is deprecated and routes to Carbon from 15 December 2026 (Google names Neon for speed; note added 7 December 2026). **Hydrogen** is the fast, cheaper Gemini 4 for everyday coding and agent work, and the only Gemini 4 on the free tier.
 
 ### 1. Prompt structure recommendations
 
 - Same as the Argon section; Google's what's-new pages add no new prompt-structure guidance.
 - For multi-turn and tool-calling sessions, use `previous_interaction_id` (Interactions API) rather than rebuilding the history yourself.
+- **Changing instructions mid-conversation (public preview, 3 December 2026):** the Interactions API accepts `system_input` steps (`v1beta`) that send new system instructions or update function tools mid-conversation "without invalidating the prompt cache". Works with the Gemini 4 models in the Interactions API. Use it instead of restarting a session when only the rules change (Google changelog, read 7 December 2026).
+- **Caching:** since 4 December 2026 Gemini 4 models can keep evicted implicit-cache prefixes in durable storage for up to 12 hours at no storage fee (Google changelog). Our inference, not Google's advice: a stable prompt prefix (static rules and examples first, variable input last) now gets cache hits for longer.
 - In a client-managed `generateContent` history, send earlier model turns and thought signatures back unchanged on every turn, and do not copy a thought signature across parallel `functionCall` parts (Hydrogen page).
 
 ### 2. JSON output mechanism
@@ -1151,11 +1158,11 @@ result = json.loads(response.choices[0].message.content)   # never reasoning_con
 
 ## xAI — Grok 4.7 / 4.6 / 4.5 / 4.3 / Build 0.1
 
-**Provider docs URL:** https://docs.x.ai/developers/model-capabilities/text/best-practices + https://docs.x.ai/developers/model-capabilities/text/structured-outputs + https://docs.x.ai/developers/model-capabilities/text/reasoning
+**Provider docs URL:** https://docs.grok.com/developers/model-capabilities/text/best-practices + https://docs.grok.com/developers/model-capabilities/text/structured-outputs + https://docs.grok.com/developers/model-capabilities/text/reasoning
 **Date captured:** 2026-11-10
 **Applies to model IDs:** `grok-4.7`, `grok-4.6`, `grok-4.5`, `grok-4.3`. `grok-build-0.1` reached end of life on 19 November 2026 and "is no longer served on the API" (xAI release notes), and xAI's models page no longer lists it and says to use Grok 4.7 for code (30 November 2026). Grok-Code-Fast-1 used to redirect to it, so its current behaviour is unconfirmed.
 
-**URL change:** the old `https://docs.x.ai/docs/guides/prompt-engineering` page returns 404 (checked 10 November 2026). xAI's guidance now lives on the best-practices and reasoning pages above. Grok-4, Grok-4.1 Fast, Grok-3 and Grok-Code-Fast-1 were retired on 15 May 2026; their slugs redirect to Grok 4.3 or Build 0.1 and are billed at those prices. xAI publishes no prompt guide for Build 0.1.
+**URL change, 7 December 2026:** xAI's docs moved from docs.x.ai to docs.grok.com; the old links return a 301 redirect, so the links above now point at docs.grok.com (each returns 200). Content not re-read this pass. **URL change:** the old `https://docs.x.ai/docs/guides/prompt-engineering` page returns 404 (checked 10 November 2026). xAI's guidance now lives on the best-practices and reasoning pages above. Grok-4, Grok-4.1 Fast, Grok-3 and Grok-Code-Fast-1 were retired on 15 May 2026; their slugs redirect to Grok 4.3 or Build 0.1 and are billed at those prices. xAI publishes no prompt guide for Build 0.1.
 
 ### 1. Prompt structure recommendations
 
@@ -1493,6 +1500,8 @@ result = response.output_parsed
 
 Not yet used by any Paperclip agent. Filled from the stub on 10 November 2026 because the lineup changed (Large 4 and Ministral 3 are new; Large 3 and Medium 3.5 are deprecated; Magistral and Nemo are retired).
 
+**Status note, 7 December 2026:** **Codestral (`codestral-2508`, `codestral-latest`) was deprecated on 30 November 2026 and retires on 31 December 2026**, with no replacement named, and it is off the price list. Do not start new work on it; the QA Bot's fallback in LLM-MATRIX.md names it. Unversioned Magistral Small and Medium cards are back on the models and price pages, but their 1.2 versions retired on 31 July 2026 and no release note covers a new version, so this section does not cover them. The models page also lists Mistral's resold GLM-5.4; for that model see [§ GLM-5.4](#zhipu-ai--glm-54).
+
 ### 1. Prompt structure recommendations
 
 - "The **`system` prompt** is provided at the beginning of the conversation" and is normally developer-managed. If you cannot control it, put the context and instructions in the `user` prompt.
@@ -1666,6 +1675,8 @@ result = json.loads(response.choices[0].message.content)
 **Provider docs URL:** https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (model card, which repeats Qwen's own usage notes) + https://ollama.com/library/qwen4 + https://docs.ollama.com/capabilities/structured-outputs
 **Date captured:** 2026-12-07
 **Applies to model IDs:** `qwen4:35b-a3b-ud-q3_k_xl` (Unsloth 3-bit, imported by hand) and `qwen4:35b-a3b-q4_K_M` (Ollama library). **Not installed:** both were removed on 7 December 2026 after testing because they brought little benefit; kept here in case Qwen4 is reconsidered. Test results: [doc/plans/2026-12-07-qwen4-local-model-test.md](doc/plans/2026-12-07-qwen4-local-model-test.md).
+
+**Cloud API note, 7 December 2026:** the same model is on Alibaba Model Studio's API as `qwen4-35b-a3b` since 4 December 2026 (release-notes page), at $0.06/$0.36 per 1M tokens in Singapore with "non-thinking and thinking modes" (price page). Alibaba has no model page for it and its structured-output page does not list it yet, so no cloud-specific rules are captured here. The closest guide is [§ Qwen4-Max](#alibaba--qwen4-max) (same Model Studio endpoints), but test the thinking switch and JSON mode before relying on them. The rules below are for the local Ollama build.
 
 ### 1. Prompt structure recommendations
 
@@ -1899,6 +1910,85 @@ risk_score = round(result.answers["risk"].score) + 1   # score is 0-based; map t
 
 ---
 
+## Zhipu AI — GLM-5.4
+
+**Provider docs URL:** https://docs.z.ai/guides/llm/glm-5.4 + https://docs.z.ai/guides/capabilities/struct-output + https://docs.z.ai/guides/overview/pricing
+**Date captured:** 2026-12-07
+**Applies to model IDs:** `glm-5.4` (Z.ai API). Mistral also resells it; its models page links to `/models/zai-glm-5-4`, but the Mistral API id was not confirmed.
+
+Z.ai's current flagship and its first "Loop Transformer" model: it runs 28 layers of the GLM-5 base twice, which Z.ai says adds reasoning depth without adding parameters. Video, image, text and file in, text out. 1M context, 128K maximum output. $1.40/$4.40 per 1M tokens, the same as GLM-5.3 (see MODEL-RESEARCH.md). Z.ai's pages give no release date. Not used by any Paperclip agent. Z.ai says its "text parameters are consistent with GLM-5.3", so the GLM-5.3 rules in [§ GLM](#zhipu-ai--glm-53--glm-53-flash--glm-47) apply unless this section says otherwise.
+
+### 1. Prompt structure recommendations
+
+The GLM-5.4 page publishes no prompt-structure guide. As for GLM-5.3: role and rules in a `system` message, the request in a `user` message, and for JSON, describe the expected structure and field rules in the system message. Images go in the user message as `image_url` content blocks (a URL is recommended; a Base64 data URL also works; several images are allowed).
+
+### 2. JSON output mechanism
+
+- The GLM-5.4 page lists structured output ("JSON and similar formats") as supported.
+- The mechanism is `response_format={"type": "json_object"}`. Z.ai's structured-output page documents only this type, and its model list ("such as `glm-5`, `glm-4.7`, `glm-4.6`, etc.") does not name GLM-5.4. No `json_schema` type is documented, so validate the reply in code.
+
+### 3. Delimiter preferences
+
+Not documented.
+
+### 4. Classification task framing
+
+Put the allowed labels and field rules in the system message next to the JSON shape, then check the reply against the allowed set in code (same as GLM-5.3).
+
+### 5. Temperature default & quirks
+
+- **Always reasons.** `thinking.type` "only supports `enabled`". Sending `disabled` is not supported.
+- **Z.ai's recommended settings:** `temperature` 1, `top_p` 0.95, `reasoning_effort` `max`, and `thinking.clear_thinking` set to `false`. `reasoning_effort` follows GLM-5.3 (`low`, `high`, `max`); for simple, high-volume classification try `low` and check quality, as the GLM-5.3 section advises.
+- **Streaming:** set both `stream: true` and `tool_stream: true`. Z.ai quotes up to 200 tokens a second off-peak and 70 to 80 at peak.
+- Context caching is supported; cached-input storage is free for a limited time (price page, 7 December 2026).
+
+### 6. Worked example
+
+```python
+import json
+import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["ZAI_API_KEY"], base_url="https://api.z.ai/api/paas/v4/")
+
+ALLOWED = {"indemnification", "limitation_of_liability", "termination", "confidentiality",
+           "ip_ownership", "payment_terms", "warranty", "data_protection", "non_compete",
+           "force_majeure", "governing_law", "auto_renewal", "other"}
+
+system = """You are a contract clause classifier. Reply only with JSON in this shape:
+{
+  "clause_type": "one of: indemnification | limitation_of_liability | termination | confidentiality | ip_ownership | payment_terms | warranty | data_protection | non_compete | force_majeure | governing_law | auto_renewal | other",
+  "risk_score": "integer 1 (boilerplate) to 5 (escalate)",
+  "rationale": "one sentence"
+}"""
+
+response = client.chat.completions.create(
+    model="glm-5.4",
+    messages=[
+        {"role": "system", "content": system},
+        {"role": "user", "content": "Classify: Customer indemnifies Supplier against any "
+                                    "third-party IP claims arising from Customer's "
+                                    "modifications to the Software."},
+    ],
+    response_format={"type": "json_object"},   # only documented JSON mechanism; validate below
+    reasoning_effort="low",                    # simple task; Z.ai's default advice is "max"
+    temperature=1,
+    top_p=0.95,
+    extra_body={"thinking": {"type": "enabled", "clear_thinking": False}},
+)
+result = json.loads(response.choices[0].message.content)
+if result.get("clause_type") not in ALLOWED:
+    raise ValueError(f"Out-of-schema reply: {result}")
+```
+
+### 7. Known anti-patterns
+
+- **Don't** send `thinking: {"type": "disabled"}`; only `enabled` is supported.
+- **Don't** assume schema enforcement or that JSON mode is confirmed for this model; Z.ai's structured-output page does not list it yet. Validate every reply.
+- **Don't** send images to GLM-5.3 when moving code back; only GLM-5.4 and GLM-5.3-Flash take visual input.
+
+---
+
 ## Zhipu AI — GLM-5.3 / GLM-5.3-Flash / GLM-4.7
 
 **Provider docs URL:** https://docs.z.ai/guides/llm/glm-5.3 + https://docs.z.ai/guides/capabilities/struct-output
@@ -1973,6 +2063,90 @@ if result.get("clause_type") not in ALLOWED:
 - **Don't** leave `reasoning_effort` at its `max` default for simple, high-volume work.
 - **Don't** assume schema enforcement; JSON mode guarantees JSON only.
 - **Don't** rely on the old note that GLM is not OpenAI-compatible; that referred to the open.bigmodel.cn API.
+
+---
+
+## MiniMax — M4
+
+**Provider docs URL:** https://platform.minimax.io/docs/guides/text-generation + https://platform.minimax.io/docs/api-reference/text-anthropic-api + https://www.minimax.io/blog/m4
+**Date captured:** 2026-12-07
+**Applies to model IDs:** `MiniMax-M4`
+
+MiniMax's new flagship: "2.74T natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding", 66B active parameters. $0.80/$3.10 per 1M tokens, cache read $0.05 (see MODEL-RESEARCH.md). Weights are promised "within the next few weeks" (MiniMax blog). MiniMax's pages give no release date. Not used by any Paperclip agent. The API rules match M3.1-Flash in [§ MiniMax M3.1-Flash / M3](#minimax--m31-flash--m3); this section repeats them so it can be read on its own.
+
+### 1. Prompt structure recommendations
+
+MiniMax publishes no prompt-structure guide for M4, and the M4 blog post gives no prompting advice. Use the recommended **Anthropic-compatible endpoint** (`https://api.minimax.io/anthropic`): role and rules in `system`, the task in the user message. OpenAI-compatible: `https://api.minimax.io/v1`. For multi-turn tool use, append the full `response.content` to the history.
+
+### 2. JSON output mechanism
+
+- **No structured-output parameter is documented** for M4 (the Anthropic-compatible reference does not cover it).
+- `tool_choice` supports only `auto`, so a tool call cannot be forced.
+- Describe the JSON shape in the system prompt, parse the final text block, and validate in code.
+
+### 3. Delimiter preferences
+
+Not documented.
+
+### 4. Classification task framing
+
+List the allowed labels and the JSON shape in the system prompt; validate the label in code.
+
+### 5. Temperature default & quirks
+
+- **`temperature` is ignored** ("Fixed at 1; any value passed has no effect") and **`top_p` is ignored** (fixed at 0.95), though a `top_p` outside (0, 1] is rejected. `top_k`, `stop_sequences`, `mcp_servers`, `context_management` and `container` are ignored too.
+- **Thinking is always on.** `thinking: {"type": "disabled"}` or effort `none` returns a 400 error. Lower the effort instead: `low`, `medium`, `high`, `xhigh` or `max` (**default `max`**). Anthropic-compatible: `output_config.effort`; OpenAI-compatible: `reasoning_effort` (thinking comes back in `reasoning_content`); OpenAI Responses: `reasoning.effort`.
+- **Thinking counts toward `max_tokens`**, and no M4 output ceiling is documented. A small value can stop before any text.
+- **Images:** JPEG, PNG, GIF or WEBP, up to 10 MB, by URL or base64. **Video:** MP4, AVI, MOV or MKV, up to 50 MB by URL or base64 (512 MB through the Files API, `mm_file://{file_id}`), up to 30 minutes. Per request: up to 200 images and 20 videos. `detail` sets image and video detail; `fps` sets video sampling (default 2, range 0.2 to 5).
+
+### 6. Worked example
+
+```python
+import json
+import os
+import anthropic
+
+client = anthropic.Anthropic(api_key=os.environ["MINIMAX_API_KEY"],
+                             base_url="https://api.minimax.io/anthropic")
+
+ALLOWED = {"indemnification", "limitation_of_liability", "termination", "confidentiality",
+           "ip_ownership", "payment_terms", "warranty", "data_protection", "non_compete",
+           "force_majeure", "governing_law", "auto_renewal", "other"}
+
+response = client.messages.create(
+    model="MiniMax-M4",
+    max_tokens=8192,                      # thinking counts toward this; default effort is max
+    output_config={"effort": "low"},      # thinking cannot be disabled; lower effort instead
+    system=(
+        "You are a contract clause classifier. Reply with one JSON object only: "
+        '{"clause_type": <one of indemnification, limitation_of_liability, termination, '
+        "confidentiality, ip_ownership, payment_terms, warranty, data_protection, "
+        "non_compete, force_majeure, governing_law, auto_renewal, other>, "
+        '"risk_score": <integer 1 (boilerplate) to 5 (escalate)>, '
+        '"rationale": <one sentence>}'
+    ),
+    messages=[{"role": "user", "content": (
+        "Customer indemnifies Supplier against any third-party IP claims arising "
+        "from Customer's modifications to the Software."
+    )}],
+)
+
+if response.stop_reason == "max_tokens":
+    raise RuntimeError("Ran out of tokens while thinking; raise max_tokens")
+text = [block.text for block in response.content if block.type == "text"][-1]
+result = json.loads(text)
+if result.get("clause_type") not in ALLOWED:
+    raise ValueError(f"Out-of-schema reply: {result}")
+```
+
+### 7. Known anti-patterns
+
+- **Don't** send `thinking: disabled` or effort `none` (400 error).
+- **Don't** leave effort at the `max` default for simple, high-volume work; M4 costs over five times M3.1-Flash per output token.
+- **Don't** tune `temperature`, `top_p`, `top_k` or `stop_sequences`; they are ignored.
+- **Don't** set a small `max_tokens`; thinking can use it all and leave no answer.
+- **Don't** expect `tool_choice` to force a tool; only `auto` works.
+- **Don't** plan on running it locally yet; the weights are not released, and at 2.74T parameters it would not fit on the RTX 4090 anyway.
 
 ---
 
@@ -2109,7 +2283,9 @@ This file is owned by the **Researcher position** ([positions/research/researche
 
 ---
 
-_Last updated: 2026-11-30. Weekly pass: rewrote the Gemma 4 section (its old link now lands on Gemma 1 to 3 guidance; Gemma 4 has a system role, and a thinking mode that Ollama turns on by default). Added a section for Alibaba's Decision Model. Added Codex guidance to the GPT-6.2 section. Status notes for Claude Opus 4.5 and Sonnet 4.5, Grok Build 0.1 and Qwen4-Max-Preview (retired). Replaced the xAI, Mistral and Codex links that now redirect. No link was broken, no section was stale and no stubs remain. Other sections unchanged and not re-read._
+_Last updated: 2026-12-07. Weekly pass: added sections for GLM-5.4 and MiniMax-M4 (both new flagships). Status notes: Gemini 4 Argon deprecated (routes to Carbon from 15 December 2026); Codestral deprecated (retires 31 December 2026) and unversioned Magistral cards back on Mistral's pages; Claude Sonnet 4.5 retired 30 November 2026; `qwen4-35b-a3b` now on Model Studio's API. Added Gemini 4 notes on mid-conversation `system_input` steps and durable implicit caching. Every provider docs link was HTTP-checked: none broken; xAI's moved from docs.x.ai to docs.grok.com (301 redirect), so those were updated. No section was stale and no stubs remain. Other sections unchanged and not re-read._
+
+_Previous update 2026-11-30. Weekly pass: rewrote the Gemma 4 section (its old link now lands on Gemma 1 to 3 guidance; Gemma 4 has a system role, and a thinking mode that Ollama turns on by default). Added a section for Alibaba's Decision Model. Added Codex guidance to the GPT-6.2 section. Status notes for Claude Opus 4.5 and Sonnet 4.5, Grok Build 0.1 and Qwen4-Max-Preview (retired). Replaced the xAI, Mistral and Codex links that now redirect. No link was broken, no section was stale and no stubs remain. Other sections unchanged and not re-read._
 
 _Previous update 2026-11-23. Weekly pass: refreshed the two stale sections, Gemini 3.x (3.5 Flash now routes to 3.6 Flash; Google's current sampling rule for earlier Gemini 3 models is "keep the defaults", replacing the old "must run at 1.0") and Gemini 2.5 (1 December 2026 routing; Flash-Lite thinking corrected; unsourced May 2026 claims removed or labelled). Added sections for Gemini 4 Neon, GPT-6.2 Astra / Sol and Qwen4-Max. Noted Grok Build 0.1's end of life (19 November 2026) in the xAI section. No broken URLs found; no stubs remain. Other sections unchanged._
 
